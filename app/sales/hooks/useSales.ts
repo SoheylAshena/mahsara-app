@@ -1,13 +1,39 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
 
 const useSales = () => {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [sales, setSales] = useState<any[]>([]);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    fetchSales();
+    fetchProducts();
+
+    //Supbase change listener
+    const subscription = supabase
+      .channel("sales-realtime")
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "sales",
+        },
+        () => {
+          fetchSales();
+          fetchProducts();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(subscription);
+    };
+  }, []);
+
+  //Function definitions
   const fetchSales = async () => {
     setLoading(true);
     const { data, error } = await supabase.from("sales").select(`
@@ -39,31 +65,6 @@ const useSales = () => {
     const { data, error } = await supabase.from("products").select("*");
     if (!error) setProducts(data || []);
   };
-
-  useEffect(() => {
-    fetchSales();
-    fetchProducts();
-
-    const subscription = supabase
-      .channel("sales-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "sales",
-        },
-        () => {
-          fetchSales();
-          fetchProducts();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(subscription);
-    };
-  }, []);
 
   return { sales, products, loading };
 };

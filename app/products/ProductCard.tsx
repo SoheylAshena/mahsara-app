@@ -2,40 +2,23 @@ import Image from "next/image";
 import React from "react";
 import { toPersianNumbers } from "@/lib/utils";
 
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  image?: string;
-  stock: number;
-  type: string;
-  design: string;
-  color: string;
-}
-
-interface ProductCardProps {
-  product: Product;
-}
-
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ProductCard = ({ product }: any) => {
   return (
-    <div
-      key={product.id}
-      className="group w-full transition-all duration-300 hover:translate-y-[-4px]"
-    >
-      <div className="relative flex flex-col md:flex-row items-start md:items-center gap-4 bg-surface/95 backdrop-blur-sm p-4 md:p-6 rounded-xl shadow-lg shadow-primary/5 hover:shadow-xl hover:shadow-primary/10 border border-primary/10 hover:border-primary/30 transition-all duration-300">
-        <div className="relative w-full md:w-auto">
-          <div className="relative aspect-square md:w-48 md:h-48 overflow-hidden rounded-lg">
+    <div className="group w-full transition-all duration-300 hover:translate-y-[-4px]">
+      <div className="relative flex flex-col md:flex-row items-start md:items-center gap-4 bg-surface/95  p-4 md:p-6 rounded-xl shadow-lg shadow-primary/5  border-primary/10  transition-all duration-300">
+        <div className="relative w-full ">
+          <div className="relative aspect-square  overflow-hidden rounded-lg">
             <Image
               src={product.image || "/placeholder-product.jpg"}
-              alt={product.name}
+              alt="product image"
               fill
               className="object-cover transform group-hover:scale-105 transition-transform duration-500 rounded-lg"
-              sizes="(max-width: 768px) 100vw, 384px"
+              sizes="500, 500"
             />
           </div>
           {product.stock < 5 && (
-            <span className="absolute top-2 right-2 bg-red-500/90 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm">
+            <span className="absolute top-2 right-2 bg-red-500/90 text-white px-3 py-1 rounded-full text-sm ">
               {toPersianNumbers(product.stock)}
             </span>
           )}
@@ -64,7 +47,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </p>
             </div>
 
-            <button className="w-full md:w-auto btn-primary py-3 md:py-4 px-6 bg-primary text-white rounded-xl hover:bg-primary-dark transition-all duration-200 focus:ring-4 focus:ring-primary/20 focus:outline-none transform hover:scale-[1.02] active:scale-[0.98] text-lg font-medium">
+            <button className="w-full md:w-auto btn-primary py-3 md:py-4 px-6 bg-primary text-white rounded-xl hover:bg-primary-dark transition-all duration-200 focus:ring-4 focus:ring-primary/20 focus:outline-none transform  active:scale-[0.98] text-lg font-medium">
               اینجوری نیست؟
             </button>
           </div>

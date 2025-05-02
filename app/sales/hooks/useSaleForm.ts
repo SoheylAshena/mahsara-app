@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { supabase } from "@/lib/supabaseClient";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 const useSaleForm = (products: any[]) => {
   const [customerName, setCustomerName] = useState("");
@@ -8,39 +8,60 @@ const useSaleForm = (products: any[]) => {
     { product_id: string; quantity: number; paid: boolean }[]
   >([]);
 
-  // Calculate remaining quantities based on selected items
-  const remainingQuantities = useMemo(() => {
-    const quantities = new Map<string, number>(
-      products.map((p) => [p.id, p.stock])
-    );
-
-    selectedItems.forEach((item) => {
-      if (item.product_id) {
-        const current = quantities.get(item.product_id) ?? 0;
-        quantities.set(item.product_id, Number(current) - item.quantity);
-      }
-    });
-
-    return quantities;
-  }, [products, selectedItems]);
+  // Calculate remaining quantities for each product
+  const remainingQuantities = new Map(
+    products.map((product) => [
+      product.id,
+      product.stock -
+        selectedItems
+          .filter((item) => item.product_id === product.id)
+          .reduce((sum, item) => sum + item.quantity, 0),
+    ])
+  );
 
   const addProduct = () =>
     setSelectedItems([
       ...selectedItems,
-      { product_id: "", quantity: 1, paid: true },
+      { product_id: "", quantity: 0, paid: true },
     ]);
 
   const handleSubmit = async () => {
-    // Validate quantities before submitting
+    // Validate before submitting
     const isValid = selectedItems.every((item) => {
+      if (!item.product_id) {
+        alert("جنس رو انتخاب کن");
+        return false;
+      }
+
+      if (item.quantity <= 0) {
+        alert("یه عددی بزن");
+        return;
+      }
+
       const remaining = remainingQuantities.get(item.product_id);
-      return (
-        remaining !== null && remaining !== undefined && Number(remaining) >= 0
-      );
+      const product = products.find((p) => p.id === item.product_id);
+
+      if (remaining !== null && remaining !== undefined && remaining >= 0) {
+        return true;
+      } else {
+        alert(
+          `${product?.type} طرح ${product?.design} ${product?.color} فقط ${product?.stock} تا داریم!`
+        );
+        return false;
+      }
     });
 
+    if (!customerName.trim()) {
+      alert("اسمشم بزن خب...");
+      return;
+    }
+
+    if (selectedItems.length === 0) {
+      alert("چیزی انتخاب نکردی که!");
+      return;
+    }
+
     if (!isValid) {
-      console.log("مقدار انتخاب شده بیشتر از موجودی است");
       return;
     }
 
