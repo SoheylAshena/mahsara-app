@@ -36,7 +36,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
           {product.stock < 5 && (
             <span className="absolute top-2 right-2 bg-red-500/90 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm">
-              {toPersianNumbers(product.stock)} باقیمانده
+              {toPersianNumbers(product.stock)}
             </span>
           )}
         </div>
@@ -52,9 +52,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-2">
               <p className="text-text-light text-lg flex items-center gap-2">
-                <span className="inline-block">موجودی:</span>
                 <span className="font-semibold text-text">
-                  {toPersianNumbers(product.stock)} عدد
+                  {toPersianNumbers(product.stock)} تا داریم
                 </span>
               </p>
               <p className="text-2xl md:text-3xl font-bold text-primary">
@@ -66,7 +65,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </div>
 
             <button className="w-full md:w-auto btn-primary py-3 md:py-4 px-6 bg-primary text-white rounded-xl hover:bg-primary-dark transition-all duration-200 focus:ring-4 focus:ring-primary/20 focus:outline-none transform hover:scale-[1.02] active:scale-[0.98] text-lg font-medium">
-              افزودن به سبد خرید
+              اینجوری نیست؟
             </button>
           </div>
         </div>
