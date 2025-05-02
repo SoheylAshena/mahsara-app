@@ -29,3 +29,40 @@ body {
   @apply bg-[var(--color-background)] text-[var(--color-text)];
   font-family: var(--font-yekan);
 }
+
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-3) 0%,
+    var(--color-accent-1) 25%,
+    var(--color-accent-2) 50%,
+    var(--color-accent-1) 75%,
+    var(--color-accent-3) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-primary {
+  @apply w-full px-6 py-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] 
+         text-white rounded-xl transition-all duration-300 
+         shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply w-full px-6 py-3 bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-dark)]
+         text-white rounded-xl transition-all duration-300
+         shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+}

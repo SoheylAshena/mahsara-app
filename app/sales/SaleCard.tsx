@@ -5,33 +5,52 @@ import Image from "next/image";
 
 export default function SaleCard({ sale }: { sale: any }) {
   return (
-    <div className="border rounded-xl p-4 shadow bg-white">
-      <h2 className="text-xl font-bold text-primary mb-2">
-        مشتری: {sale.customer_name}
-      </h2>
-      <p className="text-sm text-gray-500 mb-4">
-        تاریخ خرید: {new Date(sale.sale_date).toLocaleString("fa-IR")}
-      </p>
+    <div className="bg-[var(--color-surface)] rounded-2xl p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] border border-[var(--color-accent-1)]">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-xl font-bold text-[var(--color-secondary-dark)]">
+          {sale.customer_name}
+        </h2>
+        <span className="text-sm text-[var(--color-text-light)] bg-[var(--color-accent-3)] px-3 py-1 rounded-full">
+          {new Date(sale.sale_date).toLocaleString("fa-IR")}
+        </span>
+      </div>
 
-      <div className="space-y-3">
+      <div className="space-y-4">
         {sale.sale_items.map((item: any) => (
-          <div key={item.id} className="flex items-center gap-4 border-t pt-2">
+          <div
+            key={item.id}
+            className="flex items-center gap-4 border-t border-[var(--color-accent-1)] pt-4 first:border-t-0 first:pt-0"
+          >
             {item.product?.image && (
-              <Image
-                src={item.product.image}
-                alt={item.product.name}
-                width={50}
-                height={50}
-                className="rounded"
-              />
+              <div className="relative w-16 h-16 rounded-lg overflow-hidden shadow-sm">
+                <Image
+                  src={item.product.image}
+                  alt={item.product.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
             )}
-            <div className="flex-1">
-              <p className="font-medium">{item.product.name}</p>
-              <p className="text-sm text-gray-600">
-                تعداد: {item.quantity} | پرداخت شده: {item.paid ? "✅" : "❌"}
+            <div className="flex-1 space-y-1">
+              <p className="font-medium text-[var(--color-text)]">
+                {item.product.name}
               </p>
-              <p className="text-sm text-gray-500">
-                قیمت واحد: {item.product.price.toLocaleString("fa-IR")} تومان
+              <div className="flex items-center gap-2">
+                <span className="text-sm bg-[var(--color-accent-2)] text-[var(--color-secondary-dark)] px-2 py-0.5 rounded-full">
+                  {item.quantity} عدد
+                </span>
+                <span
+                  className={`text-sm px-2 py-0.5 rounded-full ${
+                    item.paid
+                      ? "bg-green-100 text-green-700"
+                      : "bg-red-100 text-red-700"
+                  }`}
+                >
+                  {item.paid ? "پرداخت شده" : "پرداخت نشده"}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-[var(--color-primary-dark)]">
+                {item.product.price.toLocaleString("fa-IR")} تومان
               </p>
             </div>
           </div>
