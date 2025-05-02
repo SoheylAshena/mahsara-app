@@ -25,7 +25,7 @@ const yekan = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "ستاد مهسارا",
+  title: "بوتیک مهسارا",
   description: "مدیریت اموال و فروش مهسارا",
 };
 

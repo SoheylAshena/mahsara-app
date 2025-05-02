@@ -25,7 +25,7 @@ export default function HomePage() {
           >
             <div className="btn-primary group">
               <span className="flex items-center justify-center gap-2">
-                محصولات
+                لباسامون
                 <span className="group-hover:translate-x-1 transition-transform duration-300">
                   👚
                 </span>
@@ -39,7 +39,7 @@ export default function HomePage() {
           >
             <div className="btn-secondary group">
               <span className="flex items-center justify-center gap-2">
-                فاکتورهای فروش
+                فاکتورامون!
                 <span className="group-hover:translate-x-1 transition-transform duration-300">
                   📋
                 </span>

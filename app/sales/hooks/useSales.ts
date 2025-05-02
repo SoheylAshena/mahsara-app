@@ -2,7 +2,9 @@ import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
 
 const useSales = () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [sales, setSales] = useState<any[]>([]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 

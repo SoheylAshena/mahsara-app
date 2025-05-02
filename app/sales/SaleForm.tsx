@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import useSaleForm from "./hooks/useSaleForm";
@@ -53,7 +54,7 @@ export default function SaleForm({ products }: { products: any[] }) {
                   <option
                     key={product.id}
                     value={product.id}
-                    disabled={remainingQuantities.get(product.id) <= 0}
+                    disabled={(remainingQuantities.get(product.id) ?? 0) <= 0}
                   >
                     {product.name} - {remainingQuantities.get(product.id)} موجود
                   </option>

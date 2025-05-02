@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { supabase } from "@/lib/supabaseClient";
 import { useMemo, useState } from "react";
 
-const useSaleForm = (products) => {
+const useSaleForm = (products: any[]) => {
   const [customerName, setCustomerName] = useState("");
   const [selectedItems, setSelectedItems] = useState<
     { product_id: string; quantity: number; paid: boolean }[]
@@ -9,7 +10,9 @@ const useSaleForm = (products) => {
 
   // Calculate remaining quantities based on selected items
   const remainingQuantities = useMemo(() => {
-    const quantities = new Map(products.map((p) => [p.id, p.stock]));
+    const quantities = new Map<string, number>(
+      products.map((p) => [p.id, p.stock])
+    );
 
     selectedItems.forEach((item) => {
       if (item.product_id) {
