@@ -26,9 +26,15 @@ export default function ProductsPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8">
-          {sales.map((sale) => (
-            <SaleCard key={sale.id} sale={sale} />
-          ))}
+          {[...sales]
+            .sort(
+              (a, b) =>
+                new Date(b.sale_date).getTime() -
+                new Date(a.sale_date).getTime()
+            )
+            .map((sale) => (
+              <SaleCard key={sale.id} sale={sale} />
+            ))}
         </div>
       </div>
     </main>

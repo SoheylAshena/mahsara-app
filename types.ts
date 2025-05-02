@@ -19,12 +19,3 @@ export interface ValidationError {
   type: "VALIDATION" | "SERVER";
   message: string;
 }
-
-export interface SelectedItemsProps {
-  item: SaleItem;
-  products: Product[];
-  remainingQuantities: Map<string, number>;
-  setSelectedItems: React.Dispatch<React.SetStateAction<SaleItem[]>>;
-  index: number;
-  disabled: boolean;
-}

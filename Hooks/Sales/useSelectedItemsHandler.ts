@@ -25,9 +25,14 @@ export const useSelectedItemsHandlers = (
     );
   };
 
+  const handleRemove = () => {
+    setSelectedItems((prev: SaleItem[]) => prev.filter((_, i) => i !== index));
+  };
+
   return {
     handleProductChange,
     handleQuantityChange,
     handlePaidChange,
+    handleRemove,
   };
 };

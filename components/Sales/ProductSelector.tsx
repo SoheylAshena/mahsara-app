@@ -15,8 +15,6 @@ const ProductSelector = ({
   disabled,
   onChange,
 }: IProductSelector) => {
-  const selectedProduct = products.find((p) => p.id === item.product_id);
-
   return (
     <select
       value={item.product_id}
@@ -36,8 +34,6 @@ const ProductSelector = ({
           }
         >
           {`${product.type} طرح ${product.design} ${product.color}`}
-          {product.id === item.product_id &&
-            ` - ${selectedProduct?.stock} تا داریم`}
         </option>
       ))}
     </select>
