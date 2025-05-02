@@ -1,24 +1,7 @@
 import { supabase } from "@/lib/supabaseClient";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 
-interface Product {
-  id: string;
-  type: string;
-  design: string;
-  color: string;
-  stock: number;
-}
-
-interface SaleItem {
-  product_id: string;
-  quantity: number;
-  paid: boolean;
-}
-
-interface ValidationError {
-  type: "VALIDATION" | "SERVER";
-  message: string;
-}
+import { Product, SaleItem, ValidationError } from "@/types";
 
 const useSaleForm = (products: Product[]) => {
   const [customerName, setCustomerName] = useState("");
@@ -26,8 +9,8 @@ const useSaleForm = (products: Product[]) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<ValidationError | null>(null);
 
-  // Calculate remaining quantities for each product using useCallback for memoization
-  const remainingQuantities = useCallback(() => {
+  // Calculate remaining quantities for each product
+  const remainingQuantities = () => {
     return new Map(
       products.map((product) => [
         product.id,
@@ -37,17 +20,17 @@ const useSaleForm = (products: Product[]) => {
             .reduce((sum, item) => sum + item.quantity, 0),
       ])
     );
-  }, [products, selectedItems]);
+  };
 
-  const addProduct = useCallback(() => {
+  const addProduct = () => {
     setError(null);
     setSelectedItems((prev) => [
       ...prev,
       { product_id: "", quantity: 0, paid: true },
     ]);
-  }, []);
+  };
 
-  const validateForm = useCallback(() => {
+  const validateForm = () => {
     if (!customerName.trim()) {
       setError({ type: "VALIDATION", message: "اسمشم بزن خب..." });
       return false;
@@ -84,9 +67,9 @@ const useSaleForm = (products: Product[]) => {
     });
 
     return isValid;
-  }, [customerName, products, remainingQuantities, selectedItems]);
+  };
 
-  const handleSubmit = useCallback(async () => {
+  const handleSubmit = async () => {
     setError(null);
     if (!validateForm()) return;
 
@@ -121,7 +104,7 @@ const useSaleForm = (products: Product[]) => {
     } finally {
       setIsSubmitting(false);
     }
-  }, [customerName, selectedItems, validateForm]);
+  };
 
   return {
     customerName,

@@ -1,21 +1,11 @@
 "use client";
 
-import { memo } from "react";
-import useSaleForm from "./hooks/useSaleForm";
+import useSaleForm from "../../Hooks/Sales/useSaleForm";
 import SelectedItems from "./SelectedItems";
 
-interface Product {
-  id: string;
-  type: string;
-  design: string;
-  color: string;
-  stock: number;
-  name: string;
-  price: number;
-  image?: string;
-}
+import { Product } from "@/types";
 
-const SaleForm = memo(({ products }: { products: Product[] }) => {
+const SaleForm = ({ products }: { products: Product[] }) => {
   const {
     customerName,
     setCustomerName,
@@ -56,7 +46,7 @@ const SaleForm = memo(({ products }: { products: Product[] }) => {
         <div className="space-y-4">
           {selectedItems.map((item, index) => (
             <SelectedItems
-              key={item.product_id || index}
+              key={item.product_id}
               item={item}
               products={products}
               setSelectedItems={setSelectedItems}
@@ -86,8 +76,6 @@ const SaleForm = memo(({ products }: { products: Product[] }) => {
       </div>
     </div>
   );
-});
-
-SaleForm.displayName = "SaleForm";
+};
 
 export default SaleForm;

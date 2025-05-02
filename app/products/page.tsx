@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabaseClient";
-import ProductCard from "./ProductCard";
+import ProductCard from "../../components/Products/ProductCard";
 
 export const revalidate = 0;
 

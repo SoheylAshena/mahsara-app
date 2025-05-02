@@ -1,8 +1,8 @@
 "use client";
 import Loading from "@/components/Loading";
-import SaleCard from "./SaleCard";
-import SaleForm from "./SaleForm";
-import useSales from "./hooks/useSales";
+import SaleCard from "../../components/Sales/SaleCard";
+import SaleForm from "../../components/Sales/SaleForm";
+import useSales from "../../Hooks/Sales/useSales";
 
 export default function ProductsPage() {
   const { sales, products, loading } = useSales();
