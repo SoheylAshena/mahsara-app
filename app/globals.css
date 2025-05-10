@@ -1,33 +1,44 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-primary: #ff89b5;
-  --color-primary-light: #ffa6c7;
-  --color-primary-dark: #e76a98;
+  /* Professional neutral color palette for accounting/management app */
+  --color-primary: #2c3e50;
+  --color-primary-light: #34495e;
+  --color-primary-dark: #1a252f;
 
   /* Secondary Colors */
-  --color-secondary: #9d4edd;
-  --color-secondary-light: #b76ee9;
-  --color-secondary-dark: #7b2cbf;
+  --color-secondary: #7f8c8d;
+  --color-secondary-light: #95a5a6;
+  --color-secondary-dark: #6c7a89;
 
   /* Neutral Colors */
-  --color-background: #fff5f7;
+  --color-background: #f5f7fa;
   --color-surface: #ffffff;
-  --color-text: #2d3748;
-  --color-text-light: #4a5568;
+  --color-text: #2c3e50;
+  --color-text-light: #7f8c8d;
 
   /* Accent Colors */
-  --color-accent-1: #ffb7d5;
-  --color-accent-2: #e2b8ff;
-  --color-accent-3: #fff0f5;
+  --color-accent-1: #ecf0f1;
+  --color-accent-2: #e9eef2;
+  --color-accent-3: #f1f5f9;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Status Colors */
+  --color-success: #27ae60;
+  --color-warning: #f39c12;
+  --color-error: #e74c3c;
+  --color-info: #3498db;
+
+  /* UI Component Colors */
+  --color-card-border: #e2e8f0;
+  --color-input-border: #cbd5e1;
+  --color-input-focus: #2c3e50;
+
+  --font-yekan: var(--font-yekan);
+  --font-irsns: var(--font-irsns);
 }
 
 body {
-  @apply bg-[var(--color-background)] text-[var(--color-text)];
-  font-family: var(--font-yekan);
+  @apply bg-background text-text font-yekan;
 }
 
 .gradient-bg {
@@ -56,13 +67,49 @@ body {
 }
 
 .btn-primary {
-  @apply w-full px-6 py-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] 
-         text-white rounded-xl transition-all duration-300 
-         shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+  @apply bg-primary hover:bg-primary-dark w-full rounded-md px-6 py-3 font-medium text-white shadow-sm transition-all duration-300 hover:shadow-md;
 }
 
 .btn-secondary {
-  @apply w-full px-6 py-3 bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-dark)]
-         text-white rounded-xl transition-all duration-300
-         shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+  @apply bg-secondary hover:bg-secondary-dark w-full rounded-md px-6 py-3 font-medium text-white shadow-sm transition-all duration-300 hover:shadow-md;
+}
+
+.btn-outline {
+  @apply border-primary text-primary hover:bg-accent-1 w-full rounded-md border px-6 py-3 font-medium transition-all duration-300;
+}
+
+.btn-success {
+  @apply bg-success w-full rounded-md px-6 py-3 font-medium text-white shadow-sm transition-all duration-300 hover:opacity-90;
+}
+
+.btn-error {
+  @apply bg-error w-full rounded-md px-6 py-3 font-medium text-white shadow-sm transition-all duration-300 hover:opacity-90;
+}
+
+.card {
+  @apply border-card-border rounded-md border p-5;
+}
+
+.form-input {
+  @apply border-input-border focus:ring-input-focus w-full rounded-md border bg-white px-4 py-2 transition-all duration-200 focus:border-transparent focus:ring-2 focus:outline-none;
+}
+
+.form-label {
+  @apply text-text mb-1 block text-sm font-medium;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
 }

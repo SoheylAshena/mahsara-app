@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navigation from "@/components/Navigartion";
+import Navigation from "@/components/Navigation/Navigation";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const irsns = localFont({
+  src: [
+    {
+      path: "../public/fonts/IRS.ttf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-irsns",
 });
 
 const yekan = localFont({
@@ -37,9 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="rtl">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${yekan.variable} antialiased`}
-      >
+      <body className={` ${yekan.variable} ${irsns.variable} flex antialiased`}>
         <Navigation />
         {children}
       </body>

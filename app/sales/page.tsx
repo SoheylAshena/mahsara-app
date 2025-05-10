@@ -2,9 +2,9 @@
 import Loading from "@/components/Loading";
 import SaleCard from "../../components/Sales/SaleCard";
 import SaleForm from "../../components/Sales/SaleForm";
-import useSales from "../../Hooks/Sales/useSales";
+import useSales from "../../Hooks/pages/Sales/useSales";
 
-export default function ProductsPage() {
+export default function SalesPage() {
   const { sales, products, loading } = useSales();
 
   if (loading) {
@@ -12,29 +12,30 @@ export default function ProductsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-10">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-secondary-dark mb-4 tracking-tight">
-            تو مهسارا چیا فروختیم؟؟؟
-          </h1>
-          <div className="h-1 w-32 bg-primary mx-auto rounded-full" />
+    <main className="bg-background mt-20 min-h-screen w-full p-4 md:p-6">
+      <div className="mx-auto max-w-7xl space-y-8">
+        <div className="flex flex-col items-center">
+          <h1 className="text-secondary-dark mb-2 text-3xl font-bold">سیستم مدیریت فروش</h1>
+          <p className="text-text-light mb-2">ثبت و مشاهده فاکتورهای فروش محصولات مهسارا</p>
+          <div className="bg-primary mx-auto h-1 w-32 rounded-full" />
         </div>
 
-        <div className="bg-surface shadow-lg rounded-2xl p-6 md:p-8">
+        {/* Sale Form Card */}
+        <div className="card bg-surface rounded-xl p-6 shadow-md">
+          <h2 className="mb-4 text-xl font-semibold">ثبت فروش جدید</h2>
           <SaleForm products={products} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8">
-          {[...sales]
-            .sort(
-              (a, b) =>
-                new Date(b.sale_date).getTime() -
-                new Date(a.sale_date).getTime()
-            )
-            .map((sale) => (
-              <SaleCard key={sale.id} sale={sale} />
-            ))}
+        {/* Sales List */}
+        <div>
+          <h2 className="mb-4 text-xl font-semibold">لیست فاکتورهای فروش</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {[...sales]
+              .sort((a, b) => new Date(b.sale_date).getTime() - new Date(a.sale_date).getTime())
+              .map((sale) => (
+                <SaleCard key={sale.id} sale={sale} />
+              ))}
+          </div>
         </div>
       </div>
     </main>

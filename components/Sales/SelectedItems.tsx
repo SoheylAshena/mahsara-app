@@ -1,4 +1,4 @@
-import { useSelectedItemsHandlers } from "@/Hooks/Sales/useSelectedItemsHandler";
+import { useSelectedItemsHandlers } from "@/Hooks/pages/Sales/useSelectedItemsHandler";
 import PaidCheckbox from "./PaidCheckBox";
 import QuantityInput from "./QuantityInput";
 import ProductSelector from "./ProductSelector";
@@ -21,22 +21,20 @@ const SelectedItems = ({
   index,
   disabled,
 }: SelectedItemsProps) => {
-  const {
-    handleProductChange,
-    handleQuantityChange,
-    handlePaidChange,
-    handleRemove,
-  } = useSelectedItemsHandlers(setSelectedItems, index);
+  const { handleProductChange, handleQuantityChange, handlePaidChange, handleRemove } = useSelectedItemsHandlers(
+    setSelectedItems,
+    index,
+  );
 
   const selectedProduct = products.find((p) => p.id === item.product_id);
   const remainingStock = remainingQuantities.get(item.product_id) ?? 0;
 
   return (
-    <div className="flex flex-wrap gap-4 p-4 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-accent-1)] shadow-md relative transition-all duration-300">
+    <div className="relative flex flex-wrap gap-4 rounded-2xl border border-[var(--color-accent-1)] bg-[var(--color-surface)] p-4 shadow-md transition-all duration-300">
       <button
         onClick={handleRemove}
         disabled={disabled}
-        className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-dark)] text-white flex items-center justify-center shadow-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed border-2 border-white"
+        className="absolute -top-3 -right-3 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-[var(--color-primary)] text-white shadow-lg transition-colors hover:bg-[var(--color-primary-dark)] disabled:cursor-not-allowed disabled:opacity-50"
         aria-label="Remove item"
       >
         ×
@@ -56,11 +54,7 @@ const SelectedItems = ({
           disabled={disabled}
           onChange={handleQuantityChange}
         />
-        <PaidCheckbox
-          checked={item.paid}
-          disabled={disabled}
-          onChange={handlePaidChange}
-        />
+        <PaidCheckbox checked={item.paid} disabled={disabled} onChange={handlePaidChange} />
       </div>
     </div>
   );

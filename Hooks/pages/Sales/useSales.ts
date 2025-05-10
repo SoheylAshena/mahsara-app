@@ -24,7 +24,7 @@ const useSales = () => {
         () => {
           fetchSales();
           fetchProducts();
-        }
+        },
       )
       .subscribe();
 

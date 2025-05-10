@@ -1,12 +1,11 @@
 import React from "react";
+import { BiLoaderAlt } from "react-icons/bi";
 
 const Loading = () => {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[200px] w-full  rounded-xl ">
-      <div className="w-16 h-16 border-4 border-t-transparent border-primary rounded-full animate-spin mb-4"></div>
-      <span className="text-lg font-bold text-primary animate-pulse">
-        یکم صبور باش...
-      </span>
+    <div className="flex min-h-screen w-full flex-col items-center justify-center rounded-md">
+      <BiLoaderAlt className="text-primary mb-4 h-12 w-12 animate-spin" />
+      <span className="text-md text-text-light font-medium">در حال بارگذاری...</span>
     </div>
   );
 };
