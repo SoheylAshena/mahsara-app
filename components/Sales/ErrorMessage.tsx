@@ -1,12 +1,13 @@
 interface ErrorMessageProps {
-  message: string;
+  message?: string | null;
 }
 
-const ErrorMessage = ({ message }: ErrorMessageProps) =>
-  message ? (
-    <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700">
-      {message}
-    </div>
-  ) : null;
+const ErrorMessage = ({ message }: ErrorMessageProps) => {
+  if (!message) return null;
+
+  return (
+    <div className="rounded-xl border-2 border-red-300 bg-red-50 p-4 text-sm font-medium text-red-700">{message}</div>
+  );
+};
 
 export default ErrorMessage;

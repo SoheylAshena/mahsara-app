@@ -1,89 +1,55 @@
 "use client";
 
-import useSaleForm from "../../Hooks/pages/Sales/useSaleForm";
-import SelectedItems from "./SelectedItems";
-import ErrorMessage from "./ErrorMessage";
-import CustomerInput from "./CustomerInput";
-import { Product } from "@/types";
+import useSaleForm from "@/Hooks/pages/Sales/useSaleForm";
 
-const SaleForm = ({ products }: { products: Product[] }) => {
-  const {
-    customerName,
-    setCustomerName,
-    selectedItems,
-    setSelectedItems,
-    remainingQuantities,
-    addProduct,
-    handleSubmit,
-    isSubmitting,
-    error,
-  } = useSaleForm(products);
+import CustomerDetailsInput from "./CustomerDetailsInput";
+import SelectedItemsSection from "./SelectedItemsSection";
+import SaleFormHeader from "./SaleFormHeader";
+import SaleFormActions from "./SaleFormActions";
+
+import { Product } from "@/types";
+import ErrorMessage from "./ErrorMessage";
+
+interface SaleFormProps {
+  products: Product[];
+}
+
+const SaleForm: React.FC<SaleFormProps> = ({ products }) => {
+  const hook = useSaleForm(products);
+
+  if (!hook.showModal) return null;
 
   return (
-    <div className="space-y-6">
-      <div className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="bg-primary h-8 w-1 rounded-full" />
-          <h2 className="text-secondary-dark text-xl font-bold">ثبت فروش جدید</h2>
-        </div>
-      </div>
+    <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+      <div
+        className="bg-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl p-6 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <SaleFormHeader onClose={hook.closeModal} />
 
-      <ErrorMessage message={error?.message || ""} />
+        <div className="space-y-6">
+          {/* Display error message */}
+          <ErrorMessage message={hook.error?.message} />
 
-      <div className="bg-accent-3 mb-6 rounded-lg p-4">
-        <p className="text-secondary-dark text-sm">
-          در این بخش می‌توانید فروش جدید را با انتخاب محصولات و مشخصات مشتری ثبت کنید.
-        </p>
-      </div>
-
-      <div className="space-y-6">
-        <div className="border-card-border border-b pb-6">
-          <label className="form-label">مشخصات مشتری</label>
-          <CustomerInput
-            value={customerName}
-            onChange={(e) => setCustomerName(e.target.value)}
-            disabled={isSubmitting}
+          <CustomerDetailsInput
+            customerName={hook.customerName}
+            setCustomerName={hook.setCustomerName}
+            disabled={hook.isSubmitting}
           />
-        </div>
-
-        <div className="space-y-4">
-          <div className="mb-2 flex items-center justify-between">
-            <label className="form-label">محصولات انتخاب شده</label>
-            <button
-              type="button"
-              onClick={addProduct}
-              disabled={isSubmitting}
-              className="text-primary hover:text-primary-dark text-sm font-medium transition-colors"
-            >
-              + افزودن محصول
-            </button>
-          </div>
-
-          {selectedItems.length === 0 ? (
-            <div className="bg-accent-2 text-text-light rounded-lg p-4 text-center text-sm">
-              محصولی انتخاب نشده است. لطفاً محصول مورد نظر را اضافه کنید.
-            </div>
-          ) : (
-            <div className="border-card-border space-y-4 rounded-lg border p-4">
-              {selectedItems.map((item, index) => (
-                <SelectedItems
-                  key={index}
-                  item={item}
-                  products={products}
-                  setSelectedItems={setSelectedItems}
-                  remainingQuantities={remainingQuantities}
-                  index={index}
-                  disabled={isSubmitting}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="border-card-border border-t pt-6">
-          <button onClick={handleSubmit} disabled={isSubmitting || selectedItems.length === 0} className="btn-primary">
-            {isSubmitting ? "در حال ثبت..." : "ثبت فروش"}
-          </button>
+          <SelectedItemsSection
+            selectedItems={hook.selectedItems}
+            products={products}
+            setSelectedItems={hook.setSelectedItems}
+            remainingQuantities={hook.remainingQuantities}
+            addProduct={hook.addProduct}
+            disabled={hook.isSubmitting}
+            isSubmitting={hook.isSubmitting}
+          />
+          <SaleFormActions
+            onClose={hook.closeModal}
+            onSubmitForm={hook.handleSubmit}
+            isSubmitting={hook.isSubmitting}
+          />
         </div>
       </div>
     </div>

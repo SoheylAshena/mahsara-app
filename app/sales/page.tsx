@@ -1,15 +1,14 @@
-"use client";
-import Loading from "@/components/Loading";
-import SaleCard from "../../components/Sales/SaleCard";
-import SaleForm from "../../components/Sales/SaleForm";
-import useSales from "../../Hooks/pages/Sales/useSales";
+import Link from "next/link";
 
-export default function SalesPage() {
-  const { sales, products, loading } = useSales();
+import { getProducts } from "@/lib/getProducts";
+import { getSalesData } from "@/lib/getSalesData";
 
-  if (loading) {
-    return <Loading />;
-  }
+import SaleForm from "@/components/Sales/SaleForm";
+import SaleCard from "@/components/Sales/SaleCard";
+
+export default async function SalesPage() {
+  const { sales } = await getSalesData();
+  const { products } = await getProducts();
 
   return (
     <main className="bg-background mt-20 min-h-screen w-full p-4 md:p-6">
@@ -20,10 +19,17 @@ export default function SalesPage() {
           <div className="bg-primary mx-auto h-1 w-32 rounded-full" />
         </div>
 
-        {/* Sale Form Card */}
+        {/* Sale Form Button */}
         <div className="card bg-surface rounded-xl p-6 shadow-md">
-          <h2 className="mb-4 text-xl font-semibold">ثبت فروش جدید</h2>
-          <SaleForm products={products} />
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold">ثبت فروش جدید</h2>
+            <Link
+              href="/sales?showSaleModal=true"
+              className="bg-primary hover:bg-primary-dark rounded-lg px-4 py-2 text-white transition-colors"
+            >
+              + فروش جدید
+            </Link>
+          </div>
         </div>
 
         {/* Sales List */}
@@ -38,6 +44,9 @@ export default function SalesPage() {
           </div>
         </div>
       </div>
+
+      {/* Modal Component */}
+      <SaleForm products={products} />
     </main>
   );
 }
