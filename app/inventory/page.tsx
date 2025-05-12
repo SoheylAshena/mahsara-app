@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import Loading from "@/components/Loading";
-import InventoryTable from "@/components/Inventory/InventoryTable";
-import InventoryFilters from "@/components/Inventory/InventoryFilters";
-import InventorySummary from "@/components/Inventory/InventorySummary";
-import InventoryHeader from "@/components/Inventory/InventoryHeader";
-import { useInventory } from "@/Hooks/pages/Inventory/useInventory";
+import Loading from "@/features/layout/components/Loading";
+import InventoryTable from "@/features/Inventory/components/InventoryTable";
+import InventoryFilters from "@/features/Inventory/components/InventoryFilters";
+import InventorySummary from "@/features/Inventory/components/InventorySummary";
+import InventoryHeader from "@/features/Inventory/components/InventoryHeader";
+import { useInventory } from "@/features/Inventory/hooks/useInventory";
 
 export default function InventoryPage() {
   const { loading, products, filteredProducts, filters, handleFilterChange, handleStockUpdate, handleAddProduct } =

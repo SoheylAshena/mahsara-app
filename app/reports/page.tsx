@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import Loading from "@/components/Loading";
-import ReportFilters from "@/components/Reports/ReportFilters";
-import BestSellingProducts from "@/components/Reports/BestSellingProducts";
-import RevenueStats from "@/components/Reports/RevenueStats";
-import ChartsSection from "@/components/Reports/ChartsSection";
-import { useReports } from "@/Hooks/pages/Reports/useReports";
+import Loading from "@/features/layout/components/Loading";
+import ReportFilters from "@/features/Reports/components/ReportFilters";
+import BestSellingProducts from "@/features/Reports/components/BestSellingProducts";
+import RevenueStats from "@/features/Reports/components/RevenueStats";
+import ChartsSection from "@/features/Reports/components/ChartsSection";
+import { useReports } from "@/features/Reports/hooks/useReports";
 
 export default function ReportsPage() {
   const {

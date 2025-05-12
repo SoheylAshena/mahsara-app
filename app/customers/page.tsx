@@ -1,12 +1,12 @@
 "use client";
 
-import Loading from "@/components/Loading";
-import CustomerList from "@/components/Customers/CustomerList";
-import CustomerForm from "@/components/Customers/CustomerForm";
-import CustomerStats from "@/components/Customers/CustomerStats";
-import CustomerHeader from "@/components/Customers/CustomerHeader";
-import CustomerSearch from "@/components/Customers/CustomerSearch";
-import useCustomers from "@/Hooks/pages/Customers/useCustomers";
+import Loading from "@/features/layout/components/Loading";
+import CustomerList from "@/features/Customers/components/CustomerList";
+import CustomerForm from "@/features/Customers/components/CustomerForm";
+import CustomerStats from "@/features/Customers/components/CustomerStats";
+import CustomerHeader from "@/features/Customers/components/CustomerHeader";
+import CustomerSearch from "@/features/Customers/components/CustomerSearch";
+import useCustomers from "@/features/Customers/hooks/useCustomers";
 
 export default function CustomersPage() {
   const {

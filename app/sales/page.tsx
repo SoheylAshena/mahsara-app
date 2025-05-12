@@ -1,10 +1,10 @@
 import Link from "next/link";
 
-import { getProducts } from "@/lib/getProducts";
-import { getSalesData } from "@/lib/getSalesData";
+import { getProducts } from "@/lib/data/getProductsData";
+import { getSalesData } from "@/lib/data/getSalesData";
 
-import SaleForm from "@/components/Sales/SaleForm";
-import SaleCard from "@/components/Sales/SaleCard";
+import SaleForm from "@/features/Sales/components/SaleForm";
+import SaleCard from "@/features/Sales/components/SaleCard";
 
 export default async function SalesPage() {
   const { sales } = await getSalesData();
