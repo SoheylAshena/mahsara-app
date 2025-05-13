@@ -1,7 +1,5 @@
 "use client";
 
-import { SalesDataType } from "@/types";
-
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -10,15 +8,16 @@ import {
   Title,
   Tooltip,
   Legend,
-  TooltipItem,
-  ChartData,
-  ChartOptions,
 } from "chart.js";
+import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 
+import TimeFrame from "@/components/TimeFrame";
 import { processRevenueData } from "../utils/processChartData";
+import { formatRevenueChartData, getRevenueChartOptions } from "../config/chartConfig";
 
-// Register Chart.js components
+import { SalesDataType } from "@/types";
+
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 interface RevenueChartProps {
@@ -26,103 +25,43 @@ interface RevenueChartProps {
 }
 
 const RevenueChart: React.FC<RevenueChartProps> = ({ data }) => {
-  const revenueData = processRevenueData(data);
+  const [timeFrame, setTimeFrame] = useState<number>(30);
 
-  // Format dates for display (show every 3th label to avoid cluttering)
-  const labels = revenueData.map((item, index) => {
-    return index % 3 === 0
-      ? new Date(item.date).toLocaleDateString("fa-IR", {
-          day: "numeric",
-          month: "numeric",
-        })
-      : "";
-  });
+  const revenueData = processRevenueData(data, timeFrame);
 
-  // Format data for Chart.js
-  const chartData: ChartData<"bar", number[]> = {
-    labels,
-    datasets: [
-      {
-        label: "درآمد",
-        data: revenueData.map((item) => item.revenue),
-        backgroundColor: "#999",
-        hoverBackgroundColor: "#000",
-        barThickness: "flex",
-      },
-    ],
-  };
-
-  // Chart.js options
-  const options: ChartOptions<"bar"> = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: {
-          callback: (tickValue) => {
-            if (typeof tickValue === "number") {
-              return `${tickValue.toLocaleString("fa-IR")} تومان`;
-            }
-            return tickValue;
-          },
-          font: {
-            family: "inherit",
-          },
-        },
-        grid: {
-          color: "#999",
-        },
-      },
-      x: {
-        grid: {
-          display: false,
-        },
-        ticks: {
-          font: {
-            family: "inherit",
-          },
-        },
-      },
-    },
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        callbacks: {
-          title: (tooltipItems: TooltipItem<"bar">[]) => {
-            const dataIndex = tooltipItems[0].dataIndex;
-            return new Date(revenueData[dataIndex].date).toLocaleDateString("fa-IR");
-          },
-          label: (context: TooltipItem<"bar">) => {
-            const value = context.raw as number;
-            return `${value.toLocaleString("fa-IR")} تومان`;
-          },
-        },
-        titleFont: {
-          family: "inherit",
-        },
-        bodyFont: {
-          family: "inherit",
-        },
-        rtl: true,
-        padding: 10,
-      },
-    },
-  };
+  const chartData = formatRevenueChartData(revenueData);
+  const options = getRevenueChartOptions(revenueData);
 
   return (
     <div className="mx-auto mb-8 grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-3">
       {/* Revenue Chart Card */}
-      <div className="card lg:col-span-3">
-        <h2 className="mb-4 text-xl font-semibold">فروش ماه اخیر</h2>
-        <div className="h-80 w-full">
+      <div className="card rounded-lg border border-gray-100 bg-white p-6 shadow-sm lg:col-span-3">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-xl font-bold text-gray-800">نمودار فروش</h2>
+          <TimeFrame setTimeFrame={setTimeFrame} timeFrame={timeFrame} />
+        </div>
+        <div className="h-80 w-full transition-all duration-300">
           {data.length > 0 ? (
             <Bar data={chartData} options={options} />
           ) : (
-            <div className="text-text-light inset-0 flex items-center justify-center">
-              داده‌ای برای نمایش وجود ندارد
+            <div className="flex h-full items-center justify-center rounded-lg bg-gray-50">
+              <div className="flex flex-col items-center text-gray-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mb-2 h-12 w-12"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                  />
+                </svg>
+                <p>داده‌ای برای نمایش وجود ندارد</p>
+              </div>
             </div>
           )}
         </div>

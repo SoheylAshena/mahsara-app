@@ -1,6 +1,9 @@
 import { SalesDataType } from "@/types";
 
-export const processRevenueData = (salesData: SalesDataType): { date: string; revenue: number }[] => {
+export const processRevenueData = (
+  salesData: SalesDataType,
+  timeFrame: number,
+): { date: string; revenue: number }[] => {
   if (!salesData || salesData.length === 0) {
     return [];
   }
@@ -8,31 +11,24 @@ export const processRevenueData = (salesData: SalesDataType): { date: string; re
   // Create a map to store revenue by date
   const revenueByDate = new Map<string, number>();
 
-  // Get the current date
-  const today = new Date();
-
   // Calculate the date 30 days ago
-  const thirtyDaysAgo = new Date();
-  thirtyDaysAgo.setDate(today.getDate() - 29); // -29 to include today (total 30 days)
+  const daysAgo = new Date();
+  daysAgo.setDate(daysAgo.getDate() - (timeFrame - 1));
 
   // Process each sale
   salesData.forEach((sale) => {
-    const saleDate = sale.sale_date.split("T")[0]; // Extract date part only
-    const saleDateObj = new Date(saleDate);
-
-    // Skip if sale date is before the 30-day window
-    if (saleDateObj < thirtyDaysAgo) {
-      return;
-    }
+    const saleDate = sale.sale_date.split("T")[0];
 
     // Calculate revenue for this sale
     let saleRevenue = 0;
     if (sale.sale_items && sale.sale_items.length > 0) {
-      sale.sale_items.forEach((item: { paid: boolean; product: { price: number }; quantity: number }) => {
-        if (item.product && item.quantity) {
-          saleRevenue += item.product.price * item.quantity;
-        }
-      });
+      sale.sale_items.forEach(
+        (item: { paid: boolean; product: { price: number }; quantity: number }) => {
+          if (item.product && item.quantity) {
+            saleRevenue += item.product.price * item.quantity;
+          }
+        },
+      );
     }
 
     // Add to the map, combining revenues for the same date
@@ -45,9 +41,9 @@ export const processRevenueData = (salesData: SalesDataType): { date: string; re
 
   // Fill in missing dates with zero revenue within the 30-day period
   const result: { date: string; revenue: number }[] = [];
-  for (let i = 0; i < 30; i++) {
-    const date = new Date(thirtyDaysAgo);
-    date.setDate(thirtyDaysAgo.getDate() + i);
+  for (let i = 0; i < timeFrame; i++) {
+    const date = new Date(daysAgo);
+    date.setDate(daysAgo.getDate() + i);
     const dateStr = date.toISOString().split("T")[0];
 
     result.push({

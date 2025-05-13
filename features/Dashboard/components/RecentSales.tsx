@@ -13,26 +13,23 @@ const RecentSales: React.FC<RecentSalesProps> = ({ sales }) => {
   const recentSales = sales.slice(0, 5);
 
   if (!recentSales.length) {
-    return <div className="text-text-light py-8 text-center">هیچ فروشی ثبت نشده است</div>;
+    return <div className="py-8 text-center text-gray-500">هیچ فروشی ثبت نشده است</div>;
   }
 
   return (
-    <div className="card">
-      <h2 className="mb-4 text-xl font-semibold">فروش‌های اخیر</h2>
+    <div className="rounded-lg bg-white p-6 shadow-sm">
+      <h2 className="mb-6 text-2xl font-semibold text-gray-800">فروش‌های اخیر</h2>
       <div className="overflow-hidden">
-        <ul className="divide-card-border divide-y">
+        <ul className="divide-y divide-gray-100">
           {recentSales.map((sale) => (
-            <li key={sale.id} className="py-4">
-              <Link href={`/sales/${sale.id}`} className="flex items-center justify-between">
+            <li key={sale.id} className="py-4 transition-colors duration-200 hover:bg-gray-50">
+              <Link href={`/sales/${sale.id}`} className="flex items-center justify-between px-2">
                 <div className="flex flex-col">
-                  <span className="font-medium">{sale.customer_name || "مشتری ناشناس"}</span>
-
-                  <span className="text-text-light text-sm">{formatDateAndTime(sale.sale_date)}</span>
+                  <span className="font-medium text-gray-900">{sale.customer_name || "مشتری ناشناس"}</span>
+                  <span className="mt-1 text-sm text-gray-500">{formatDateAndTime(sale.sale_date)}</span>
                 </div>
-
-                <span className="font-medium">
+                <span className="font-medium text-gray-900">
                   {sale.sale_items
-
                     .reduce(
                       (total: number, item: { product: { price: number }; quantity: number }) =>
                         total + item.product.price * item.quantity,
@@ -45,9 +42,11 @@ const RecentSales: React.FC<RecentSalesProps> = ({ sales }) => {
             </li>
           ))}
         </ul>
-
-        <div className="mt-4 text-center">
-          <Link href="/sales" className="text-primary hover:text-primary-dark text-sm font-medium">
+        <div className="mt-6 text-center">
+          <Link
+            href="/sales"
+            className="text-sm font-medium text-blue-600 transition-colors duration-200 hover:text-blue-700"
+          >
             مشاهده همه فروش‌ها →
           </Link>
         </div>
