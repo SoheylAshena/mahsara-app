@@ -25,7 +25,6 @@ export interface Customer {
 }
 
 export interface Feature {
-  icon: React.ElementType;
   path: string;
   title: string;
   description: string;
