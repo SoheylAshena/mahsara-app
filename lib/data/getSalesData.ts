@@ -1,7 +1,8 @@
+import { SalesDataType } from "@/types";
 import { supabase } from "../../services/supabaseClient";
 
 export async function getSalesData() {
-  const { data: sales, error } = await supabase
+  const { data, error } = await supabase
     .from("sales")
     .select(
       `
@@ -28,10 +29,8 @@ export async function getSalesData() {
     )
     .order("sale_date", { ascending: false });
 
-  if (error) {
-    console.error("Error fetching sales:", error);
-    return { sales: [] };
-  }
-
-  return { sales: sales || [] };
+  return { sales: data || [], salesError: error } as {
+    sales: SalesDataType[];
+    salesError: Error | null;
+  };
 }

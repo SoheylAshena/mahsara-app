@@ -1,14 +1,20 @@
-import { Product, SaleItem } from "@/types";
+import { ProductsDataType, SaleItemsDataType } from "@/types";
 
 interface IProductSelector {
-  item: SaleItem;
-  products: Product[];
+  item: SaleItemsDataType;
+  products: ProductsDataType[];
   remainingQuantities: Map<string, number>;
   disabled: boolean;
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 }
 
-const ProductSelector = ({ item, products, remainingQuantities, disabled, onChange }: IProductSelector) => {
+const ProductSelector = ({
+  item,
+  products,
+  remainingQuantities,
+  disabled,
+  onChange,
+}: IProductSelector) => {
   return (
     <select
       value={item.product_id}
@@ -22,7 +28,9 @@ const ProductSelector = ({ item, products, remainingQuantities, disabled, onChan
         <option
           key={product.id}
           value={product.id}
-          disabled={product.id !== item.product_id && (remainingQuantities.get(product.id) ?? 0) <= 0}
+          disabled={
+            product.id !== item.product_id && (remainingQuantities.get(product.id) ?? 0) <= 0
+          }
         >
           {`${product.type} طرح ${product.design} ${product.color}`}
         </option>

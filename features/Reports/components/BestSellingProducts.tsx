@@ -1,23 +1,11 @@
 import React from "react";
 import Link from "next/link";
-import { Product } from "@/types";
+import { ProductsDataType, SalesDataType } from "@/types";
 import { FaTshirt } from "react-icons/fa";
 
-interface Sale {
-  id: string;
-  sale_date: string;
-  total_amount: number;
-  customer_name?: string;
-  paid: boolean;
-  items?: Array<{
-    product_id: string;
-    quantity: number;
-  }>;
-}
-
 interface BestSellingProductsProps {
-  products: Product[];
-  sales: Sale[];
+  products: ProductsDataType[];
+  sales: SalesDataType[];
 }
 
 const BestSellingProducts: React.FC<BestSellingProductsProps> = ({ products, sales }) => {
@@ -29,8 +17,9 @@ const BestSellingProducts: React.FC<BestSellingProductsProps> = ({ products, sal
     // Count quantity sold for each product
     sales.forEach((sale) => {
       if (sale.items && Array.isArray(sale.items)) {
-        sale.items.forEach((item) => {
-          productQuantities[item.product_id] = (productQuantities[item.product_id] || 0) + item.quantity;
+        sale.items.forEach((item: { product_id: string | number; quantity: number }) => {
+          productQuantities[item.product_id] =
+            (productQuantities[item.product_id] || 0) + item.quantity;
         });
       }
     });
@@ -49,7 +38,11 @@ const BestSellingProducts: React.FC<BestSellingProductsProps> = ({ products, sal
   const bestSellingProducts = calculateProductSales();
 
   if (bestSellingProducts.length === 0) {
-    return <div className="py-8 text-center text-[var(--color-text-light)]">داده‌ای برای نمایش وجود ندارد</div>;
+    return (
+      <div className="py-8 text-center text-[var(--color-text-light)]">
+        داده‌ای برای نمایش وجود ندارد
+      </div>
+    );
   }
 
   // Find maximum quantity for visualization

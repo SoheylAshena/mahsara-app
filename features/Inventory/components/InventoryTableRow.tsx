@@ -1,78 +1,32 @@
 import React from "react";
-import { FaEdit, FaCheck, FaTimes } from "react-icons/fa";
-import { Product } from "@/types";
+import { FaEdit } from "react-icons/fa";
+import { ProductsDataType } from "@/types";
 import StockBadge from "./StockBadge";
 
 interface InventoryTableRowProps {
-  product: Product;
-  editingProduct: string | null;
-  stockValue: number;
-  setStockValue: (value: number) => void;
-  onStartEdit: (product: Product) => void;
-  onSaveStock: (productId: string) => void;
-  onCancelEdit: () => void;
+  product: ProductsDataType;
+  openModal: () => void;
 }
 
-const InventoryTableRow: React.FC<InventoryTableRowProps> = ({
-  product,
-  editingProduct,
-  stockValue,
-  setStockValue,
-  onStartEdit,
-  onSaveStock,
-  onCancelEdit,
-}) => {
+const InventoryTableRow: React.FC<InventoryTableRowProps> = ({ product, openModal }) => {
   return (
-    <tr className="hover:bg-[var(--color-accent-3)]">
-      <td className="px-4 py-4 font-medium">{product.name || product.type}</td>
+    <tr className="group hover:bg-accent-3/50 transition-colors duration-200">
+      <td className="text-primary px-4 py-4 font-medium">{product.name || product.type}</td>
       <td className="px-4 py-4">{product.design}</td>
       <td className="px-4 py-4">{product.color || "-"}</td>
-      <td className="px-4 py-4">{product.price.toLocaleString("fa-IR")}</td>
-      <td className="px-4 py-4">
-        {editingProduct === product.id ? (
-          <input
-            type="number"
-            className="form-input w-24"
-            value={stockValue}
-            min="0"
-            onChange={(e) => setStockValue(parseInt(e.target.value) || 0)}
-          />
-        ) : (
-          product.stock.toLocaleString("fa-IR")
-        )}
-      </td>
+      <td className="px-4 py-4 font-medium">{product.price.toLocaleString("fa-IR")}</td>
+      <td className="px-4 py-4">{product.stock.toLocaleString("fa-IR")}</td>
       <td className="px-4 py-4">
         <StockBadge stock={product.stock} />
       </td>
       <td className="px-4 py-4">
-        {editingProduct === product.id ? (
-          <div className="flex space-x-2 space-x-reverse">
-            <button
-              className="flex items-center rounded-md bg-[var(--color-success)] p-2 text-white"
-              onClick={() => onSaveStock(product.id)}
-              title="ذخیره"
-            >
-              <FaCheck size={14} />
-            </button>
-            <button
-              className="flex items-center rounded-md bg-[var(--color-error)] p-2 text-white"
-              onClick={onCancelEdit}
-              title="لغو"
-            >
-              <FaTimes size={14} />
-            </button>
-          </div>
-        ) : (
-          <div className="flex space-x-2 space-x-reverse">
-            <button
-              className="flex items-center rounded-md bg-[var(--color-primary)] p-2 text-white"
-              onClick={() => onStartEdit(product)}
-              title="ویرایش"
-            >
-              <FaEdit size={14} />
-            </button>
-          </div>
-        )}
+        <button
+          className="bg-primary hover:bg-primary/90 flex items-center justify-center rounded-md p-2 text-white shadow-sm transition-all duration-150 hover:shadow-md active:scale-95 active:transform"
+          onClick={openModal}
+          title="ویرایش"
+        >
+          <FaEdit size={14} />
+        </button>
       </td>
     </tr>
   );

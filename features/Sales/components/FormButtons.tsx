@@ -1,10 +1,10 @@
-import { SaleItem } from "@/types";
+import { SaleItemsDataType } from "@/types";
 
 interface FormButtonsProps {
   onAddProduct: () => void;
   onSubmit: () => void;
   isSubmitting: boolean;
-  selectedItems: SaleItem[];
+  selectedItems: SaleItemsDataType[];
 }
 
 const FormButtons = ({ onAddProduct, onSubmit, isSubmitting, selectedItems }: FormButtonsProps) => (

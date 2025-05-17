@@ -1,12 +1,12 @@
 import React from "react";
 
 import SelectedItems from "./SelectedItems";
-import { Product, SaleItem } from "@/types";
+import { ProductsDataType, SaleItemsDataType } from "@/types";
 
 interface SelectedItemsSectionProps {
-  selectedItems: SaleItem[];
-  products: Product[];
-  setSelectedItems: React.Dispatch<React.SetStateAction<SaleItem[]>>;
+  selectedItems: SaleItemsDataType[];
+  products: ProductsDataType[];
+  setSelectedItems: React.Dispatch<React.SetStateAction<SaleItemsDataType[]>>;
   remainingQuantities: Map<string, number>;
   addProduct: () => void;
   disabled: boolean;

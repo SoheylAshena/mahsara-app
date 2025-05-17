@@ -1,12 +1,11 @@
-import { supabase } from "../../services/supabaseClient";
+import { supabase } from "@/services/supabaseClient";
+import { ProductsDataType } from "@/types";
 
 export async function getProductsData() {
-  const { data: products, error } = await supabase.from("products").select("*");
+  const { data, error } = await supabase.from("products").select("*");
 
-  if (error) {
-    console.error("Error fetching products:", error);
-    return { products: [] };
-  }
-
-  return { products: products || [] };
+  return { products: data || [], productsError: error } as {
+    products: ProductsDataType[];
+    productsError: Error | null;
+  };
 }

@@ -17,7 +17,11 @@ const Navigation = () => {
       </div>
 
       {isMobileMenuOpen && (
-        <MobileNavigation navLinks={navLinks} isActiveLink={isActiveLink} toggleMobileMenu={toggleMobileMenu} />
+        <MobileNavigation
+          navLinks={navLinks}
+          isActiveLink={isActiveLink}
+          toggleMobileMenu={toggleMobileMenu}
+        />
       )}
     </nav>
   );

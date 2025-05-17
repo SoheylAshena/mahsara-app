@@ -7,11 +7,11 @@ import SelectedItemsSection from "./SelectedItemsSection";
 import SaleFormHeader from "./SaleFormHeader";
 import SaleFormActions from "./SaleFormActions";
 
-import { Product } from "@/types";
+import { ProductsDataType } from "@/types";
 import ErrorMessage from "./ErrorMessage";
 
 interface SaleFormProps {
-  products: Product[];
+  products: ProductsDataType[];
 }
 
 const SaleForm: React.FC<SaleFormProps> = ({ products }) => {

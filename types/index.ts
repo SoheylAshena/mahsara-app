@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export type SaleItemsDataType = any[];
-export type SalesDataType = any[];
-export type ProductsDataType = any[];
+export type SaleItemsDataType = any;
+export type SalesDataType = any;
+export type ProductsDataType = any;
 
 export interface ValidationError {
   type: "VALIDATION" | "SERVER";
@@ -29,4 +29,11 @@ export interface Feature {
   path: string;
   title: string;
   description: string;
+}
+
+export interface FiltersState {
+  searchQuery: string;
+  stockFilter: "all" | "low" | "out";
+  sortBy: "name" | "price" | "stock";
+  sortDirection: "asc" | "desc";
 }

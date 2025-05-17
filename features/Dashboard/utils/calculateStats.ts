@@ -1,9 +1,9 @@
 import { ProductsDataType, SalesDataType, SaleItemsDataType } from "@/types";
 
 export function calculateStats(
-  sales: SalesDataType,
-  products: ProductsDataType,
-  saleItems: SaleItemsDataType,
+  sales: SalesDataType[],
+  products: ProductsDataType[],
+  saleItems: SaleItemsDataType[],
   timeFrame: number,
 ) {
   const frameDate = new Date();

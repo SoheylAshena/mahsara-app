@@ -1,4 +1,4 @@
-import { features } from "@/Constants/features";
+import { features } from "@/constants/features";
 import FeatureCard from "./FatureCard";
 
 const FeaturesList = () => {

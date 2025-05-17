@@ -1,14 +1,20 @@
-import { Product, SaleItem } from "@/types";
+import { ProductsDataType, SaleItemsDataType } from "@/types";
 
 interface IQuantityInput {
-  item: SaleItem;
-  selectedProduct: Product | undefined;
+  item: SaleItemsDataType;
+  selectedProduct: ProductsDataType | undefined;
   remainingStock: number;
   disabled: boolean;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-const QuantityInput = ({ item, selectedProduct, remainingStock, disabled, onChange }: IQuantityInput) => (
+const QuantityInput = ({
+  item,
+  selectedProduct,
+  remainingStock,
+  disabled,
+  onChange,
+}: IQuantityInput) => (
   <div className="flex w-full items-center gap-3">
     <input
       type="number"
@@ -21,7 +27,9 @@ const QuantityInput = ({ item, selectedProduct, remainingStock, disabled, onChan
       aria-label="تعداد"
       disabled={disabled || !item.product_id}
     />
-    {remainingStock !== 0 && <p className="text-sm text-[var(--color-text-light)]">{remainingStock} تا دیگه هست</p>}
+    {remainingStock !== 0 && (
+      <p className="text-sm text-[var(--color-text-light)]">{remainingStock} تا دیگه هست</p>
+    )}
   </div>
 );
 

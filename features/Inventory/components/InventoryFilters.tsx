@@ -1,37 +1,40 @@
-import React from "react";
-import { FaSearch, FaFilter, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
+"use client";
 
-interface FiltersState {
-  searchQuery: string;
-  stockFilter: string;
-  sortBy: string;
-  sortDirection: "asc" | "desc";
-}
+import { FiltersState } from "@/types";
+import { FaSearch, FaFilter, FaSortAmountDown, FaSortAmountUp } from "react-icons/fa";
 
 interface InventoryFiltersProps {
   filters: FiltersState;
-  onFilterChange: (name: string, value: string) => void;
+  setFilters: (filters: FiltersState) => void;
 }
 
-const InventoryFilters: React.FC<InventoryFiltersProps> = ({ filters, onFilterChange }) => {
+const InventoryFilters: React.FC<InventoryFiltersProps> = ({ filters, setFilters }) => {
+  const handleFilterChange = (name: keyof FiltersState, value: string) => {
+    setFilters({ ...filters, [name]: value });
+  };
+
   return (
-    <div className="card mb-6">
-      <div className="flex flex-col gap-4 md:flex-row">
+    <div className="mb-6 rounded-lg border border-gray-100 bg-white p-6 shadow-md">
+      <h3 className="mb-4 flex items-center text-lg font-semibold text-gray-800">
+        <FaFilter className="mr-2 text-indigo-600" size={16} />
+        فیلترهای موجودی
+      </h3>
+      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
         {/* Search Input */}
-        <div className="flex-1">
-          <label htmlFor="search" className="form-label">
+        <div className="min-w-[250px] flex-1">
+          <label htmlFor="search" className="mb-1 block text-sm font-medium text-gray-700">
             جستجو
           </label>
           <div className="relative">
             <input
               type="text"
               id="search"
-              className="form-input pl-10"
+              className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 pl-10 transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
               placeholder="جستجو بر اساس نام، نوع یا طرح..."
               value={filters.searchQuery}
-              onChange={(e) => onFilterChange("searchQuery", e.target.value)}
+              onChange={(e) => handleFilterChange("searchQuery", e.target.value)}
             />
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--color-text-light)]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
               <FaSearch size={14} />
             </div>
           </div>
@@ -39,21 +42,21 @@ const InventoryFilters: React.FC<InventoryFiltersProps> = ({ filters, onFilterCh
 
         {/* Stock Filter */}
         <div className="w-full md:w-48">
-          <label htmlFor="stockFilter" className="form-label">
+          <label htmlFor="stockFilter" className="mb-1 block text-sm font-medium text-gray-700">
             وضعیت موجودی
           </label>
           <div className="relative">
             <select
               id="stockFilter"
-              className="form-input pl-8"
+              className="w-full appearance-none rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 pl-9 transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
               value={filters.stockFilter}
-              onChange={(e) => onFilterChange("stockFilter", e.target.value)}
+              onChange={(e) => handleFilterChange("stockFilter", e.target.value)}
             >
               <option value="all">همه محصولات</option>
               <option value="low">موجودی کم</option>
               <option value="out">تمام شده</option>
             </select>
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--color-text-light)]">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
               <FaFilter size={12} />
             </div>
           </div>
@@ -61,14 +64,14 @@ const InventoryFilters: React.FC<InventoryFiltersProps> = ({ filters, onFilterCh
 
         {/* Sort By */}
         <div className="w-full md:w-48">
-          <label htmlFor="sortBy" className="form-label">
+          <label htmlFor="sortBy" className="mb-1 block text-sm font-medium text-gray-700">
             مرتب‌سازی بر اساس
           </label>
           <select
             id="sortBy"
-            className="form-input"
+            className="w-full appearance-none rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
             value={filters.sortBy}
-            onChange={(e) => onFilterChange("sortBy", e.target.value)}
+            onChange={(e) => handleFilterChange("sortBy", e.target.value)}
           >
             <option value="name">نام</option>
             <option value="type">نوع</option>
@@ -79,21 +82,25 @@ const InventoryFilters: React.FC<InventoryFiltersProps> = ({ filters, onFilterCh
 
         {/* Sort Direction */}
         <div className="w-full md:w-48">
-          <label htmlFor="sortDirection" className="form-label">
+          <label htmlFor="sortDirection" className="mb-1 block text-sm font-medium text-gray-700">
             ترتیب
           </label>
           <div className="relative">
             <select
               id="sortDirection"
-              className="form-input pl-8"
+              className="w-full appearance-none rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 pl-9 transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
               value={filters.sortDirection}
-              onChange={(e) => onFilterChange("sortDirection", e.target.value as "asc" | "desc")}
+              onChange={(e) => handleFilterChange("sortDirection", e.target.value)}
             >
               <option value="asc">صعودی</option>
               <option value="desc">نزولی</option>
             </select>
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-[var(--color-text-light)]">
-              {filters.sortDirection === "asc" ? <FaSortAmountUp size={12} /> : <FaSortAmountDown size={12} />}
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">
+              {filters.sortDirection === "asc" ? (
+                <FaSortAmountUp size={12} />
+              ) : (
+                <FaSortAmountDown size={12} />
+              )}
             </div>
           </div>
         </div>

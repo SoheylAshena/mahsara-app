@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/services/supabaseClient";
-import { Product } from "@/types";
+import { ProductsDataType, SalesDataType } from "@/types";
 
 interface FilterPeriod {
   start: string;
@@ -8,22 +8,10 @@ interface FilterPeriod {
   label: string;
 }
 
-interface Sale {
-  id: string;
-  sale_date: string;
-  total_amount: number;
-  customer_name?: string;
-  paid: boolean;
-  items?: Array<{
-    product_id: string;
-    quantity: number;
-  }>;
-}
-
 export function useReports() {
   const [loading, setLoading] = useState(true);
-  const [salesData, setSalesData] = useState<Sale[]>([]);
-  const [productData, setProductData] = useState<Product[]>([]);
+  const [salesData, setSalesData] = useState<SalesDataType[]>([]);
+  const [productData, setProductData] = useState<ProductsDataType[]>([]);
   const [selectedPeriod, setSelectedPeriod] = useState<FilterPeriod>({
     start: getDateRange("month").start,
     end: getDateRange("month").end,
@@ -100,7 +88,7 @@ export function useReports() {
           .order("sale_date", { ascending: true });
 
         if (sales) {
-          setSalesData(sales as Sale[]);
+          setSalesData(sales as SalesDataType[]);
         }
 
         // Fetch product data for best-selling products
@@ -121,10 +109,13 @@ export function useReports() {
   }, [selectedPeriod]);
 
   // Calculate summary stats
-  const totalRevenue = salesData.reduce((sum: number, sale: Sale) => sum + (sale.total_amount || 0), 0);
+  const totalRevenue = salesData.reduce(
+    (sum: number, sale: SalesDataType) => sum + (sale.total_amount || 0),
+    0,
+  );
   const totalSales = salesData.length;
   const avgOrderValue = totalSales ? Math.round(totalRevenue / totalSales) : 0;
-  const paidSales = salesData.filter((sale: Sale) => sale.paid).length;
+  const paidSales = salesData.filter((sale: SalesDataType) => sale.paid).length;
   const paidPercentage = totalSales ? Math.round((paidSales / totalSales) * 100) : 0;
 
   return {

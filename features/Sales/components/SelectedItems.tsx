@@ -2,13 +2,13 @@ import { useSelectedItemsHandlers } from "@/features/Sales/hooks/useSelectedItem
 import PaidCheckbox from "./PaidCheckBox";
 import QuantityInput from "./QuantityInput";
 import ProductSelector from "./ProductSelector";
-import { Product, SaleItem } from "@/types";
+import { ProductsDataType, SaleItemsDataType } from "@/types";
 
 export interface SelectedItemsProps {
-  item: SaleItem;
-  products: Product[];
+  item: SaleItemsDataType;
+  products: ProductsDataType[];
   remainingQuantities: Map<string, number>;
-  setSelectedItems: React.Dispatch<React.SetStateAction<SaleItem[]>>;
+  setSelectedItems: React.Dispatch<React.SetStateAction<SaleItemsDataType[]>>;
   index: number;
   disabled: boolean;
 }
@@ -21,10 +21,8 @@ const SelectedItems = ({
   index,
   disabled,
 }: SelectedItemsProps) => {
-  const { handleProductChange, handleQuantityChange, handlePaidChange, handleRemove } = useSelectedItemsHandlers(
-    setSelectedItems,
-    index,
-  );
+  const { handleProductChange, handleQuantityChange, handlePaidChange, handleRemove } =
+    useSelectedItemsHandlers(setSelectedItems, index);
 
   const selectedProduct = products.find((p) => p.id === item.product_id);
   const remainingStock = remainingQuantities.get(item.product_id) ?? 0;

@@ -1,14 +1,4 @@
-import { Product, SaleObject, SalesDataPoint } from "@/types";
-
-interface SaleItemWithProduct extends Omit<SaleObject, "totalSaleAmount"> {
-  quantity: number;
-  product_id: {
-    // This might need to be adjusted based on the actual data structure from Supabase
-    id: string;
-    price: number;
-  };
-  paid: boolean;
-}
+import { ProductsDataType, SalesDataType, SalesDataPoint, SaleItemsDataType } from "@/types";
 
 interface DashboardStats {
   totalSales: number;
@@ -21,9 +11,9 @@ interface DashboardStats {
 
 // Helper function to calculate dashboard statistics
 export function calculateDashboardStats(
-  sales: any[], // Replace 'any' with actual type if possible
-  products: Product[],
-  saleItems: SaleItemWithProduct[],
+  sales: SalesDataType[], // Replace 'any' with actual type if possible
+  products: ProductsDataType[],
+  saleItems: SaleItemsDataType[],
 ): DashboardStats {
   const totalRevenue = saleItems
     .filter((item) => item.paid)
@@ -52,10 +42,13 @@ export function calculateDashboardStats(
 }
 
 // Helper function to get recent sales
-export function getRecentSales(sales: any[], saleItems: SaleItemWithProduct[]): SaleObject[] {
+export function getRecentSales(sales: SalesDataType[], saleItems: SaleItemsDataType[]) {
   const salesWithData = sales.map((sale) => {
     const saleObject = saleItems.filter((item) => item.sale_id === sale.id);
-    const totalSaleAmount = saleObject.reduce((sum, item) => sum + (item.product_id.price * item.quantity || 0), 0);
+    const totalSaleAmount = saleObject.reduce(
+      (sum, item) => sum + (item.product_id.price * item.quantity || 0),
+      0,
+    );
     return {
       ...sale,
       totalSaleAmount,
@@ -63,17 +56,22 @@ export function getRecentSales(sales: any[], saleItems: SaleItemWithProduct[]): 
   });
 
   // Sort by sale_date in descending order and take the first 5
-  return salesWithData.sort((a, b) => new Date(b.sale_date).getTime() - new Date(a.sale_date).getTime()).slice(0, 5);
+  return salesWithData
+    .sort((a, b) => new Date(b.sale_date).getTime() - new Date(a.sale_date).getTime())
+    .slice(0, 5);
 }
 
 // Helper function to get top products
 export function getTopProducts(
-  products: Product[],
-  saleItems: SaleItemWithProduct[],
-): (Product & { totalSaleAmount: number })[] {
+  products: ProductsDataType[],
+  saleItems: SaleItemsDataType[],
+): (ProductsDataType & { totalSaleAmount: number })[] {
   const productsWithSaleAmount = products.map((product) => {
     const saleItemsForProduct = saleItems.filter((item) => item.product_id.id === product.id);
-    const totalSaleAmount = saleItemsForProduct.reduce((sum, item) => sum + (item.quantity || 0), 0);
+    const totalSaleAmount = saleItemsForProduct.reduce(
+      (sum, item) => sum + (item.quantity || 0),
+      0,
+    );
     return {
       ...product,
       totalSaleAmount,
@@ -84,10 +82,16 @@ export function getTopProducts(
 }
 
 // Helper function to prepare data for the revenue chart
-export function prepareRevenueChartData(sales: any[], saleItems: SaleItemWithProduct[]): SalesDataPoint[] {
+export function prepareRevenueChartData(
+  sales: SalesDataType[],
+  saleItems: SaleItemsDataType[],
+): SalesDataPoint[] {
   const salesWithData = sales.map((sale) => {
     const saleObject = saleItems.filter((item) => item.sale_id === sale.id);
-    const totalSaleAmount = saleObject.reduce((sum, item) => sum + (item.product_id.price * item.quantity || 0), 0);
+    const totalSaleAmount = saleObject.reduce(
+      (sum, item) => sum + (item.product_id.price * item.quantity || 0),
+      0,
+    );
     return {
       ...sale,
       totalSaleAmount,

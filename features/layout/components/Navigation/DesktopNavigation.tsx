@@ -18,7 +18,10 @@ const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ navLinks, isActiv
       <Link
         key={link.path}
         href={link.path}
-        className={clsx("text-text flex items-center gap-2 rounded-md p-3", isActiveLink(link.path))}
+        className={clsx(
+          "text-text flex items-center gap-2 rounded-md p-3",
+          isActiveLink(link.path),
+        )}
       >
         <span>{link.icon}</span>
         <span>{link.label}</span>

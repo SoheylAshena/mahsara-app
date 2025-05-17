@@ -6,7 +6,7 @@ import { formatDateAndTime } from "@/lib/utils/formatDateAndTime";
 import { SalesDataType } from "@/types";
 
 interface RecentSalesProps {
-  sales: SalesDataType;
+  sales: SalesDataType[];
 }
 
 const RecentSales: React.FC<RecentSalesProps> = ({ sales }) => {
@@ -25,8 +25,12 @@ const RecentSales: React.FC<RecentSalesProps> = ({ sales }) => {
             <li key={sale.id} className="py-4 transition-colors duration-200 hover:bg-gray-50">
               <Link href={`/sales/${sale.id}`} className="flex items-center justify-between px-2">
                 <div className="flex flex-col">
-                  <span className="font-medium text-gray-900">{sale.customer_name || "مشتری ناشناس"}</span>
-                  <span className="mt-1 text-sm text-gray-500">{formatDateAndTime(sale.sale_date)}</span>
+                  <span className="font-medium text-gray-900">
+                    {sale.customer_name || "مشتری ناشناس"}
+                  </span>
+                  <span className="mt-1 text-sm text-gray-500">
+                    {formatDateAndTime(sale.sale_date)}
+                  </span>
                 </div>
                 <span className="font-medium text-gray-900">
                   {sale.sale_items

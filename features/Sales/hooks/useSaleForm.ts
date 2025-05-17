@@ -2,13 +2,13 @@ import { supabase } from "@/services/supabaseClient";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { Product, SaleItem, ValidationError } from "@/types";
+import { ProductsDataType, SaleItemsDataType, ValidationError } from "@/types";
 
-const useSaleForm = (products: Product[]) => {
+const useSaleForm = (products: ProductsDataType[]) => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [customerName, setCustomerName] = useState("");
-  const [selectedItems, setSelectedItems] = useState<SaleItem[]>([]);
+  const [selectedItems, setSelectedItems] = useState<SaleItemsDataType[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<ValidationError | null>(null);
 
@@ -24,7 +24,9 @@ const useSaleForm = (products: Product[]) => {
       products.map((product) => [
         product.id,
         product.stock -
-          selectedItems.filter((item) => item.product_id === product.id).reduce((sum, item) => sum + item.quantity, 0),
+          selectedItems
+            .filter((item) => item.product_id === product.id)
+            .reduce((sum, item) => sum + item.quantity, 0),
       ]),
     );
   };

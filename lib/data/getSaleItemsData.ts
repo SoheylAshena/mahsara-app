@@ -1,10 +1,13 @@
 import { supabase } from "@/services/supabaseClient";
+import { SaleItemsDataType } from "@/types";
 
 export async function getSaleItemsData() {
-  const { data: saleItems, error: saleItemsError } = await supabase
+  const { data, error } = await supabase
     .from("sale_items")
     .select("sale_id(sale_date),quantity,product_id(id,price),paid");
-  if (saleItemsError) throw saleItemsError;
 
-  return { saleItems };
+  return { saleItems: data, saleItemsError: error } as {
+    saleItems: SaleItemsDataType[];
+    saleItemsError: Error | null;
+  };
 }

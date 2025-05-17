@@ -1,7 +1,7 @@
 import { SalesDataType } from "@/types";
 
 export const processRevenueData = (
-  salesData: SalesDataType,
+  salesData: SalesDataType[],
   timeFrame: number,
 ): { date: string; revenue: number }[] => {
   if (!salesData || salesData.length === 0) {

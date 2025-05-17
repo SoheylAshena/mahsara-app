@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { getProducts } from "@/lib/data/getProductsData";
+import { getProductsData } from "@/lib/data/getProductsData";
 import { getSalesData } from "@/lib/data/getSalesData";
 
 import SaleForm from "@/features/Sales/components/SaleForm";
@@ -8,7 +8,7 @@ import SaleCard from "@/features/Sales/components/SaleCard";
 
 export default async function SalesPage() {
   const { sales } = await getSalesData();
-  const { products } = await getProducts();
+  const { products } = await getProductsData();
 
   return (
     <main className="bg-background mt-20 min-h-screen w-full p-4 md:p-6">
