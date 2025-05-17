@@ -8,7 +8,7 @@ interface Feature {
   icon: IconType;
 }
 
-export const features: Feature[] = [
+const features: Feature[] = [
   {
     title: "داشبورد مدیریتی",
     description: "مشاهده خلاصه وضعیت کسب و کار در یک نگاه",
@@ -40,3 +40,5 @@ export const features: Feature[] = [
     icon: FaFileAlt,
   },
 ];
+
+export default features;
