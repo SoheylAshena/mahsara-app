@@ -40,7 +40,6 @@ const RecentSales: React.FC<RecentSalesProps> = ({ sales }) => {
                       0,
                     )
                     .toLocaleString("fa-IR")}
-                  تومان
                 </span>
               </Link>
             </li>

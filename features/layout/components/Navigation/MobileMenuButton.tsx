@@ -5,7 +5,10 @@ interface MobileMenuButtonProps {
   toggleMobileMenu: () => void;
 }
 
-const MobileMenuButton: React.FC<MobileMenuButtonProps> = ({ isMobileMenuOpen, toggleMobileMenu }) => (
+const MobileMenuButton: React.FC<MobileMenuButtonProps> = ({
+  isMobileMenuOpen,
+  toggleMobileMenu,
+}) => (
   <button onClick={toggleMobileMenu} className="text-primary md:hidden">
     {isMobileMenuOpen ? <RiCloseLine className="h-6 w-6" /> : <RiMenuLine className="h-6 w-6" />}
   </button>

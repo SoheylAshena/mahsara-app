@@ -15,12 +15,12 @@ const TimeFrame: React.FC<TimeFrameProps> = ({ timeFrame, setTimeFrame }) => {
   ];
 
   return (
-    <div className="flex rounded-sm bg-white/80 p-1.5 shadow-sm">
+    <div className="flex w-fit max-w-xl rounded-sm bg-white/80 shadow-sm">
       {timeFrameOptions.map((option) => (
         <button
           key={option.value}
           onClick={() => setTimeFrame(option.value)}
-          className={`rounded-sm px-4 py-2 text-sm font-bold transition-all duration-300 ${
+          className={`rounded-sm p-2 text-sm font-bold transition-all duration-300 md:p-4 ${
             timeFrame === option.value
               ? "from-primary bg-indigo-600 text-white shadow-md"
               : "text-gray-600 hover:shadow-sm"

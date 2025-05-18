@@ -22,9 +22,9 @@ const MetricSection: React.FC<MetricSectionProps> = ({ data }) => {
   const stats = calculateStats(sales, products, saleItems, timeFrame);
 
   return (
-    <div className="bg-surface mx-auto mb-5 max-w-7xl rounded-2xl p-5">
-      <div className="mb-8 flex flex-col justify-between sm:flex-row sm:items-center">
-        <h2 className="text-2xl font-bold text-gray-800">
+    <div className="bg-surface mx-auto mb-5 max-w-7xl rounded-md p-5 shadow-sm">
+      <div className="mb-8 flex flex-col justify-between max-md:items-center md:flex-row">
+        <h2 className="text-2xl font-bold text-gray-800 max-md:mb-5">
           <span>آمار و شاخص‌ها</span>
         </h2>
         <TimeFrame timeFrame={timeFrame} setTimeFrame={setTimeFrame} />

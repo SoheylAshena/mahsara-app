@@ -36,8 +36,8 @@ const RevenueChart: React.FC<RevenueChartProps> = ({ data }) => {
     <div className="mx-auto mb-8 grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-3">
       {/* Revenue Chart Card */}
       <div className="card rounded-lg border border-gray-100 bg-white p-6 shadow-sm lg:col-span-3">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-800">نمودار فروش</h2>
+        <div className="mb-6 flex items-center justify-between max-md:flex-col">
+          <h2 className="text-xl font-bold text-gray-800 max-md:mb-5">نمودار فروش</h2>
           <TimeFrame setTimeFrame={setTimeFrame} timeFrame={timeFrame} />
         </div>
         <div className="h-80 w-full transition-all duration-300">

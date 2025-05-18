@@ -13,17 +13,6 @@ export type SalesDataPoint = {
   revenue: number;
 };
 
-export interface Customer {
-  id: string;
-  name: string;
-  phone?: string;
-  email?: string;
-  total_purchases?: number;
-  total_spent?: number;
-  last_purchase_date?: string;
-  created_at: string;
-}
-
 export interface Feature {
   path: string;
   title: string;

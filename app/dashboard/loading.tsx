@@ -1,5 +1,5 @@
 import React from "react";
-import Loading from "@/features/layout/components/Loading";
+import Loading from "@/components/Loading";
 const loading = () => {
   return <Loading />;
 };

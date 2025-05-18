@@ -34,7 +34,6 @@ const TopProducts: React.FC<TopProductsProps> = ({ products, saleItems }) => {
                 href={`/products/${product.id}`}
                 className="flex items-center justify-between px-2"
               >
-                ``
                 {/* Product Info */}
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium text-gray-900">
