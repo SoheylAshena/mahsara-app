@@ -4,6 +4,7 @@ import InventoryHeader from "@/features/Inventory/components/InventoryHeader";
 import InventoryBody from "@/features/Inventory/components/InventoryBody";
 
 import { getProductsData } from "@/lib/data/getProductsData";
+
 import ProductsRefresher from "@/components/ProductsRefresher";
 
 const InventoryPage = async () => {
@@ -22,5 +23,7 @@ const InventoryPage = async () => {
     </>
   );
 };
+
+export const dynamic = "force-dynamic";
 
 export default InventoryPage;

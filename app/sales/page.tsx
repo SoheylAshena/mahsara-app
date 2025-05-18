@@ -6,7 +6,7 @@ import { getSalesData } from "@/lib/data/getSalesData";
 import SaleForm from "@/features/Sales/components/SaleForm";
 import SaleCard from "@/features/Sales/components/SaleCard";
 
-export default async function SalesPage() {
+const SalesPage = async () => {
   const { sales } = await getSalesData();
   const { products } = await getProductsData();
 
@@ -49,4 +49,8 @@ export default async function SalesPage() {
       <SaleForm products={products} />
     </main>
   );
-}
+};
+
+export const dynamic = "force-dynamic";
+
+export default SalesPage;

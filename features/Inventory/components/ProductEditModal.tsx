@@ -1,5 +1,10 @@
-import { ProductsDataType } from "@/types";
+"use client";
+import { BiLoaderAlt } from "react-icons/bi";
+
 import { useEditModat } from "../hooks/useEditModat";
+
+import { ProductsDataType } from "@/types";
+import ServerError from "./ServerError";
 
 interface ProductEditModalProps {
   product: ProductsDataType;
@@ -7,8 +12,29 @@ interface ProductEditModalProps {
 }
 
 const ProductEditModal: React.FC<ProductEditModalProps> = ({ product, closModal }) => {
-  const { stockValue, priceValue, setStockValue, setPriceValue, handleSave } =
+  const { stockValue, priceValue, setStockValue, setPriceValue, handleSave, isSaving, error } =
     useEditModat(product);
+
+  const handleSaveClick = async () => {
+    const result = await handleSave();
+    if (result.success) {
+      closModal();
+    }
+  };
+
+  if (isSaving) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div className="bg-surface flex h-32 w-32 items-center justify-center rounded-lg">
+          <BiLoaderAlt size={40} className="text-primary animate-spin" />
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return <ServerError error={error} closModal={closModal} />;
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm transition-all">
@@ -54,10 +80,7 @@ const ProductEditModal: React.FC<ProductEditModalProps> = ({ product, closModal 
             انصراف
           </button>
           <button
-            onClick={() => {
-              handleSave();
-              closModal();
-            }}
+            onClick={handleSaveClick}
             className="bg-primary hover:bg-primary/90 rounded-md px-5 py-2.5 font-medium text-white shadow-sm transition-all duration-150 hover:shadow-md active:scale-98 active:transform"
           >
             ذخیره
