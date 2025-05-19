@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/features/layout/components/Navigation/Navigation";
+import { LayoutProps } from "@/types";
 
 const irsns = localFont({
   src: [
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   description: "مدیریت اموال و فروش مهسارا",
 };
 
-const RootLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+const RootLayout: React.FC<LayoutProps> = ({ children }) => {
   return (
     <html lang="en" dir="rtl">
       <body className={` ${yekan.variable} ${irsns.variable} flex antialiased`}>

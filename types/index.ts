@@ -3,6 +3,10 @@ export type SaleItemsDataType = any;
 export type SalesDataType = any;
 export type ProductsDataType = any;
 
+export interface LayoutProps {
+  children: React.ReactNode;
+}
+
 export interface ValidationError {
   type: "VALIDATION" | "SERVER";
   message: string;

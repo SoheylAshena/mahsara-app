@@ -19,7 +19,7 @@ const Navigation = () => {
       {/* Mobile Menu Toggle Button (only visible on mobile) */}
       <button
         onClick={toggleMobileMenu}
-        className="fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-700 shadow-lg transition-all duration-300 hover:bg-gray-100 md:hidden"
+        className="text-text hover:bg-accent-1 fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all duration-300 md:hidden"
       >
         {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
       </button>
@@ -36,7 +36,7 @@ const Navigation = () => {
       <aside
         className={clsx(
           "fixed top-0 right-0 z-40 h-full transition-all duration-300 ease-in-out",
-          "flex flex-col border-l border-gray-200 bg-white shadow-lg",
+          "bg-surface border-accent-2 flex flex-col border-l shadow-lg",
 
           expanded ? "w-64" : "w-24",
 
@@ -44,10 +44,10 @@ const Navigation = () => {
         )}
       >
         {/* Sidebar Header */}
-        <div className="flex h-20 items-center justify-between border-b border-gray-100 p-3">
+        <div className="border-accent-2 flex h-20 items-center justify-between border-b p-3">
           <button
             onClick={toggleSidebar}
-            className="hidden h-8 w-8 items-center justify-center rounded-full text-gray-400 transition-all duration-200 hover:bg-gray-100 md:flex"
+            className="text-text-light hover:bg-accent-1 hidden h-8 w-8 items-center justify-center rounded-full transition-all duration-200 md:flex"
           >
             <FiMenu size={18} />
           </button>
@@ -58,7 +58,7 @@ const Navigation = () => {
           >
             {expanded && (
               <div className="flex items-center">
-                <h1 className="ml-3 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-xl font-bold text-transparent">
+                <h1 className="from-primary to-secondary ml-3 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent">
                   مهسارا
                 </h1>
               </div>
@@ -76,8 +76,8 @@ const Navigation = () => {
                 "flex items-center rounded-xl px-4 py-3.5 text-right text-sm font-medium transition-all duration-200",
                 expanded ? "justify-end" : "justify-center",
                 isActiveLink(link.path)
-                  ? "bg-blue-50 text-blue-600 shadow-sm ring-1 ring-blue-100"
-                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
+                  ? "bg-primary text-text-white ring-primary-light ring-1"
+                  : "text-text-light hover:bg-accent-1 hover:text-text",
               )}
               onClick={toggleMobileMenu}
             >
@@ -88,25 +88,25 @@ const Navigation = () => {
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="border-t border-gray-100 p-4">
+        <div className="border-accent-2 border-t p-4">
           <div
             className={clsx(
-              "flex items-center rounded-xl bg-gray-50 p-3 text-sm font-medium text-gray-600",
+              "bg-accent-1 text-text-light flex items-center rounded-xl p-3 text-sm font-medium",
               expanded ? "justify-end" : "justify-center",
             )}
           >
             {expanded ? (
               <div className="flex items-center space-x-3">
                 <div>
-                  <p className="text-right text-sm font-medium text-gray-800">Admin User</p>
-                  <p className="text-right text-xs text-gray-500">admin@mahsara.com</p>
+                  <p className="text-text text-right text-sm font-medium">Admin User</p>
+                  <p className="text-text-light text-right text-xs">admin@mahsara.com</p>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 text-xs font-bold text-white">
+                <div className="from-primary to-secondary text-text-white flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r text-xs font-bold">
                   PQ
                 </div>
               </div>
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 text-xs font-bold text-white">
+              <div className="from-primary to-secondary text-text-white flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r text-xs font-bold">
                 PQ
               </div>
             )}
