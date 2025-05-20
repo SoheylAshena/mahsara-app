@@ -1,13 +1,15 @@
 "use client";
 
-import useNavigation from "@/features/layout/hooks/useNavigation";
 import { useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
-import Link from "next/link";
 import clsx from "clsx";
+import useNavigation from "@/features/layout/hooks/useNavigation";
+import MobileMenuToggle from "./MobileMenuToggle";
+import MobileSidebarOverlay from "./MobileSidebarOverlay";
+import Sidebar from "./Sidebar";
 
 const Navigation = () => {
   const { isMobileMenuOpen, toggleMobileMenu, isActiveLink, navLinks } = useNavigation();
+
   const [expanded, setExpanded] = useState(true);
 
   const toggleSidebar = () => {
@@ -16,109 +18,26 @@ const Navigation = () => {
 
   return (
     <>
-      {/* Mobile Menu Toggle Button (only visible on mobile) */}
-      <button
-        onClick={toggleMobileMenu}
-        className="text-text hover:bg-accent-1 fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-full shadow-lg transition-all duration-300 md:hidden"
-      >
-        {isMobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-      </button>
+      <MobileMenuToggle isMobileMenuOpen={isMobileMenuOpen} toggleMobileMenu={toggleMobileMenu} />
 
-      {/* Mobile Sidebar Overlay */}
-      {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-40 transition-all duration-300"
-          onClick={toggleMobileMenu}
-        />
-      )}
+      <MobileSidebarOverlay
+        isMobileMenuOpen={isMobileMenuOpen}
+        toggleMobileMenu={toggleMobileMenu}
+      />
 
-      {/* Sidebar */}
-      <aside
-        className={clsx(
-          "fixed top-0 right-0 z-40 h-full transition-all duration-300 ease-in-out",
-          "bg-surface border-accent-2 flex flex-col border-l shadow-lg",
+      <Sidebar
+        expanded={expanded}
+        toggleSidebar={toggleSidebar}
+        navLinks={navLinks}
+        isActiveLink={isActiveLink}
+        isMobileMenuOpen={isMobileMenuOpen}
+        toggleMobileMenu={toggleMobileMenu}
+      />
 
-          expanded ? "w-64" : "w-24",
-
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full md:translate-x-0",
-        )}
-      >
-        {/* Sidebar Header */}
-        <div className="border-accent-2 flex h-20 items-center justify-between border-b p-3">
-          <button
-            onClick={toggleSidebar}
-            className="text-text-light hover:bg-accent-1 hidden h-8 w-8 items-center justify-center rounded-full transition-all duration-200 md:flex"
-          >
-            <FiMenu size={18} />
-          </button>
-
-          <Link
-            href="/"
-            className={clsx("flex items-center", expanded ? "" : "hidden w-full justify-center")}
-          >
-            {expanded && (
-              <div className="flex items-center">
-                <h1 className="from-primary to-secondary ml-3 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent">
-                  مهسارا
-                </h1>
-              </div>
-            )}
-          </Link>
-        </div>
-
-        {/* Navigation Links */}
-        <nav className="flex-1 space-y-1 px-3 py-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              href={link.path}
-              className={clsx(
-                "flex items-center rounded-xl px-4 py-3.5 text-right text-sm font-medium transition-all duration-200",
-                expanded ? "justify-end" : "justify-center",
-                isActiveLink(link.path)
-                  ? "bg-primary text-text-white ring-primary-light ring-1"
-                  : "text-text-light hover:bg-accent-1 hover:text-text",
-              )}
-              onClick={toggleMobileMenu}
-            >
-              {expanded && <span className="ml-3">{link.label}</span>}
-              <span className={clsx("flex items-center justify-center")}>{link.icon}</span>
-            </Link>
-          ))}
-        </nav>
-
-        {/* Sidebar Footer */}
-        <div className="border-accent-2 border-t p-4">
-          <div
-            className={clsx(
-              "bg-accent-1 text-text-light flex items-center rounded-xl p-3 text-sm font-medium",
-              expanded ? "justify-end" : "justify-center",
-            )}
-          >
-            {expanded ? (
-              <div className="flex items-center space-x-3">
-                <div>
-                  <p className="text-text text-right text-sm font-medium">Admin User</p>
-                  <p className="text-text-light text-right text-xs">admin@mahsara.com</p>
-                </div>
-                <div className="from-primary to-secondary text-text-white flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r text-xs font-bold">
-                  PQ
-                </div>
-              </div>
-            ) : (
-              <div className="from-primary to-secondary text-text-white flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r text-xs font-bold">
-                PQ
-              </div>
-            )}
-          </div>
-        </div>
-      </aside>
-
-      {/* pushes content to make room for sidebar */}
       <div
         className={clsx(
           "transition-all duration-300 ease-in-out",
-          expanded ? "md:pr-64" : "md:pr-20",
+          expanded ? "md:pr-72" : "md:pr-20",
         )}
       />
     </>
