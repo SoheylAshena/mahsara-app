@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 interface TimeFrameProps {
@@ -22,11 +24,11 @@ const TimeFrame: React.FC<TimeFrameProps> = ({ timeFrame, setTimeFrame }) => {
           onClick={() => setTimeFrame(option.value)}
           className={`rounded-sm p-2 text-sm font-bold transition-all duration-300 md:p-4 ${
             timeFrame === option.value
-              ? "from-primary bg-indigo-600 text-white shadow-md"
+              ? "bg-primary text-white shadow-sm"
               : "text-gray-600 hover:shadow-sm"
           }`}
         >
-          {timeFrame === option.value && <span className="inset-0 rounded-full bg-white/20"></span>}
+          {timeFrame === option.value && <span className="inset-0 rounded-full"></span>}
           <span>{option.label}</span>
         </button>
       ))}

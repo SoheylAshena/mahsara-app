@@ -12,7 +12,7 @@ const InventoryPage = async () => {
 
   return (
     <>
-      <main className="bg-background mx-auto w-full max-w-7xl p-5">
+      <main className="bg-background mx-auto w-full max-w-7xl p-5 max-md:pt-20">
         <InventoryHeader />
         <InventorySummary products={products} />
         <InventoryBody products={products} />

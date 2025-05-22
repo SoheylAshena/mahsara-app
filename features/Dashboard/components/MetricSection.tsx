@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import MetricCard from "./MetricCard";
 import { SalesDataType, ProductsDataType, SaleItemsDataType } from "@/types";
 import { calculateStats } from "../utils/calculateStats";

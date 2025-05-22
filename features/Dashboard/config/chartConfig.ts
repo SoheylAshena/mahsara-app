@@ -43,7 +43,7 @@ export const getRevenueChartOptions = (
         },
         ticks: {
           font: {
-            family: "inherit",
+            family: "yekan",
             size: 11,
           },
           color: "#64748b", // Slate-500
@@ -106,7 +106,7 @@ export const formatRevenueChartData = (
       {
         label: "درآمد",
         data: revenueData.map((item) => item.revenue),
-        backgroundColor: "rgba(79, 70, 229, 0.8)",
+        backgroundColor: "#3b82f6",
         hoverBackgroundColor: "rgba(79, 70, 229, 1)",
         borderWidth: 0,
         borderRadius: 2,

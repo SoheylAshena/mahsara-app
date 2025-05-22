@@ -11,7 +11,7 @@ const SalesPage = async () => {
   const { products } = await getProductsData();
 
   return (
-    <main className="bg-background mt-20 min-h-screen w-full p-4 md:p-6">
+    <main className="bg-background min-h-screen w-full p-5 max-md:pt-20">
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="flex flex-col items-center">
           <h1 className="text-secondary-dark mb-2 text-3xl font-bold">سیستم مدیریت فروش</h1>
@@ -36,7 +36,7 @@ const SalesPage = async () => {
         <div>
           <h2 className="mb-4 text-xl font-semibold">لیست فاکتورهای فروش</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {[...sales]
+            {sales
               .sort((a, b) => new Date(b.sale_date).getTime() - new Date(a.sale_date).getTime())
               .map((sale) => (
                 <SaleCard key={sale.id} sale={sale} />

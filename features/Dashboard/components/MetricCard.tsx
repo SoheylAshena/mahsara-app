@@ -1,3 +1,5 @@
+"use client";
+
 interface MetricCardProps {
   title: string;
   value: number;

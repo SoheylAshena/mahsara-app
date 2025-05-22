@@ -66,7 +66,7 @@ const Sidebar = ({
             key={link.path}
             href={link.path}
             className={clsx(
-              "flex items-center justify-start rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
+              "flex h-12 items-center justify-start rounded-xl px-4 text-sm font-medium transition-all duration-200",
               "group overflow-hidden",
               expanded ? "justify-end" : "justify-center",
               isActiveLink(link.path)

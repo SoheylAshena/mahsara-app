@@ -128,10 +128,7 @@ const InventorySummary: React.FC<InventorySummaryProps> = ({ products }) => {
   return (
     <div className="mb-8 grid grid-cols-1 gap-4 sm:mb-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
       {summaryItems.map((item, index) => (
-        <div
-          key={index}
-          className={`bg-gradient-to-br ${item.bgClass} rounded-xl border border-white p-5 shadow-md sm:p-6`}
-        >
+        <div key={index} className={`bg-surface rounded-xl border border-white p-5 shadow-md`}>
           <div className="flex h-full flex-col items-center justify-between text-center">
             <div
               className={`${item.iconClass} mb-4 flex h-14 w-14 items-center justify-center rounded-full shadow-sm`}

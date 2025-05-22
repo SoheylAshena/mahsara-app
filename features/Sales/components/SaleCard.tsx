@@ -1,20 +1,29 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// components/SaleCard.tsx
+
 "use client";
 
-// import Image from "next/image"; // No longer needed here
 import SaleCardHeader from "./SaleCardHeader";
 import SaleCardCustomerInfo from "./SaleCardCustomerInfo";
 import SaleCardItemsList from "./SaleCardItemsList";
 import SaleCardFooter from "./SaleCardFooter";
 
-export default function SaleCard({ sale }: { sale: any }) {
+interface SaleCardProps {
+  sale: any;
+}
+
+const SaleCard: React.FC<SaleCardProps> = ({ sale }) => {
   // Calculate total sale amount
-  const totalAmount = sale.sale_items.reduce((sum: number, item: any) => sum + item.product.price * item.quantity, 0);
+  const totalAmount = sale.sale_items.reduce(
+    (sum: number, item: any) => sum + item.product.price * item.quantity,
+    0,
+  );
 
   // Calculate paid and unpaid amounts
   const paidItems = sale.sale_items.filter((item: any) => item.paid);
-  const paidAmount = paidItems.reduce((sum: number, item: any) => sum + item.product.price * item.quantity, 0);
+  const paidAmount = paidItems.reduce(
+    (sum: number, item: any) => sum + item.product.price * item.quantity,
+    0,
+  );
   const unpaidAmount = totalAmount - paidAmount;
 
   // Format date
@@ -27,18 +36,17 @@ export default function SaleCard({ sale }: { sale: any }) {
   });
 
   return (
-    <div className="card transform overflow-hidden bg-white transition-all duration-200 hover:shadow-lg">
-      {/* Receipt Header */}
+    <div className="relative h-full overflow-hidden rounded-md bg-white transition-all duration-200 hover:shadow-lg max-md:text-xs">
       <SaleCardHeader saleId={sale.id} />
-
-      {/* Customer & Date Info */}
       <SaleCardCustomerInfo customerName={sale.customer_name} saleDate={saleDate} />
-
-      {/* Items List */}
       <SaleCardItemsList items={sale.sale_items} />
-
-      {/* Receipt Footer */}
-      <SaleCardFooter totalAmount={totalAmount} paidAmount={paidAmount} unpaidAmount={unpaidAmount} />
+      <SaleCardFooter
+        totalAmount={totalAmount}
+        paidAmount={paidAmount}
+        unpaidAmount={unpaidAmount}
+      />
     </div>
   );
-}
+};
+
+export default SaleCard;
