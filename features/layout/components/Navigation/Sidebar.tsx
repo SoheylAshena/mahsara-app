@@ -60,13 +60,13 @@ const Sidebar = ({
       </div>
 
       {/* Navigation Links */}
-      <nav className="custom-scrollbar flex-1 space-y-2 overflow-y-auto px-3 py-6">
+      <nav className="flex-1 space-y-2 overflow-y-auto px-3 py-6">
         {navLinks.map((link) => (
           <Link
             key={link.path}
             href={link.path}
             className={clsx(
-              "flex items-center rounded-xl px-4 py-3 text-right text-sm font-medium transition-all duration-200",
+              "flex items-center justify-start rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200",
               "group overflow-hidden",
               expanded ? "justify-end" : "justify-center",
               isActiveLink(link.path)
@@ -75,7 +75,6 @@ const Sidebar = ({
             )}
             onClick={toggleMobileMenu}
           >
-            {expanded && <span className="ml-3 truncate">{link.label}</span>}
             <span
               className={clsx(
                 "flex items-center justify-center transition-transform",
@@ -84,6 +83,7 @@ const Sidebar = ({
             >
               {link.icon}
             </span>
+            {expanded && <span className="mr-3 truncate">{link.label}</span>}
           </Link>
         ))}
       </nav>
@@ -91,14 +91,13 @@ const Sidebar = ({
       {/* Sidebar Footer */}
       <div
         className={clsx(
-          "flex items-center p-3 text-sm font-medium",
+          "flex items-center justify-center p-5 text-sm font-medium",
           "shadow-sm transition-all duration-200",
-          expanded ? "justify-end" : "justify-center",
         )}
       >
         {expanded ? (
-          <div className="flex w-full items-center justify-between p-5">
-            <div>
+          <div className="flex w-full items-center justify-between">
+            <div className="animate-wide-in overflow-hidden">
               <p className="text-text text-right text-sm font-medium">Paria Qaderi</p>
               <p className="text-text-light text-right text-xs">pariaqaderi@gmail.com</p>
             </div>

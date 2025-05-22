@@ -7,6 +7,14 @@ const useNavigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
+    if (window.innerWidth >= 768) return;
+
+    if (!isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
@@ -14,7 +22,6 @@ const useNavigation = () => {
     return pathname === path;
   };
 
-  // Navigation links with icons - using slightly larger icons for better visibility
   const navLinks = [
     { path: "/", label: "داشبورد", icon: <FaChartBar size={18} /> },
     { path: "/inventory", label: "موجودی", icon: <FaBoxes size={18} /> },
