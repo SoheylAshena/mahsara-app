@@ -22,25 +22,25 @@ const SelectedItemsSection: React.FC<SelectedItemsSectionProps> = ({
   disabled,
 }) => {
   return (
-    <div className="space-y-4">
-      <div className="mb-2 flex items-center justify-between">
-        <label className="form-label">محصولات انتخاب شده</label>
+    <div className="space-y-5">
+      <div className="mb-3 flex items-center justify-between">
+        <label className="text-sm font-semibold text-gray-700">محصولات انتخاب شده</label>
         <button
           type="button"
           onClick={addProduct}
           disabled={disabled}
-          className="text-primary hover:text-primary-dark text-sm font-medium transition-colors"
+          className="flex items-center text-sm font-medium text-blue-600 transition-colors duration-200 hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          + افزودن محصول
+          <span className="mr-1 text-lg">+</span>افزودن محصول
         </button>
       </div>
 
       {selectedItems.length === 0 ? (
-        <div className="bg-accent-2 text-text-light rounded-lg p-4 text-center text-sm">
+        <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-center text-sm text-gray-500 transition-all duration-300">
           محصولی انتخاب نشده است. لطفاً محصول مورد نظر را اضافه کنید.
         </div>
       ) : (
-        <div className="border-card-border space-y-4 rounded-lg border p-4">
+        <div className="space-y-5 rounded-xl border border-gray-200 bg-gray-50 p-5 shadow-inner transition-all duration-300">
           {selectedItems.map((item, index) => (
             <SelectedItems
               key={index}

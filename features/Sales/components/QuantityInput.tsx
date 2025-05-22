@@ -18,17 +18,17 @@ const QuantityInput = ({
   <div className="flex w-full items-center gap-3">
     <input
       type="number"
-      placeholder="چنتا؟"
+      placeholder="تعداد"
       value={item.quantity || ""}
       min={0}
       max={selectedProduct ? remainingStock + item.quantity : 0}
       onChange={onChange}
-      className="w-24 rounded-lg border border-[var(--color-accent-1)] bg-[var(--color-surface)] p-2 text-[var(--color-text)] transition-all duration-200 outline-none placeholder:text-[var(--color-text-light)] focus:border-[var(--color-primary)] focus:ring-1 focus:ring-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-24 rounded-lg border border-gray-300 bg-white p-3 text-gray-800 shadow-sm transition-all duration-200 outline-none placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50"
       aria-label="تعداد"
       disabled={disabled || !item.product_id}
     />
     {remainingStock !== 0 && (
-      <p className="text-sm text-[var(--color-text-light)]">{remainingStock} تا دیگه هست</p>
+      <p className="text-sm font-medium text-gray-500">{remainingStock} عدد موجود</p>
     )}
   </div>
 );

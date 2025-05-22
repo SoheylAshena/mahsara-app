@@ -7,19 +7,17 @@ interface IPaidCheckbox {
 const PaidCheckbox = ({ checked, disabled, onChange }: IPaidCheckbox) => (
   <div className="w-full">
     <label
-      className="flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+      className="flex cursor-pointer items-center gap-2.5 disabled:cursor-not-allowed disabled:opacity-50"
       aria-disabled={disabled}
     >
       <input
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="w-5 h-5 rounded border-2 border-[var(--color-accent-1)] text-[var(--color-primary)] focus:ring-[var(--color-primary)] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="h-5 w-5 rounded-md border-2 border-gray-300 text-blue-600 transition-all duration-200 focus:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
         disabled={disabled}
       />
-      <span className="text-sm font-medium text-[var(--color-text-light)]">
-        پولشو داد؟
-      </span>
+      <span className="text-sm font-medium text-gray-600">پرداخت شده؟</span>
     </label>
   </div>
 );

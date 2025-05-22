@@ -19,7 +19,7 @@ const ProductSelector = ({
     <select
       value={item.product_id}
       onChange={onChange}
-      className="min-w-[200px] flex-1 rounded-lg border border-[var(--color-accent-1)] bg-[var(--color-surface)] p-2 transition-colors duration-200 outline-none focus:border-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+      className="min-w-[200px] flex-1 rounded-lg border border-gray-300 bg-white p-3 text-gray-800 shadow-sm transition-all duration-200 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-50"
       aria-label="انتخاب محصول"
       disabled={disabled}
     >

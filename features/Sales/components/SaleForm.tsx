@@ -20,14 +20,14 @@ const SaleForm: React.FC<SaleFormProps> = ({ products }) => {
   if (!hook.showModal) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 transition-all duration-300">
       <div
-        className="bg-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl p-6 shadow-xl"
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-gray-100 bg-white p-8 shadow-2xl transition-all duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         <SaleFormHeader onClose={hook.closeModal} />
 
-        <div className="space-y-6">
+        <div className="space-y-8">
           {/* Display error message */}
           <ErrorMessage message={hook.error?.message} />
 
