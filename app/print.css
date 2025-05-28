@@ -1,0 +1,23 @@
+@font-face {
+  font-family: "YekanPrint";
+  src:
+    url("/fonts/Yekan.woff2") format("woff2"),
+    url("/fonts/Yekan.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+    @bottom-right {
+      content: "صفحه " counter(page) " از " counter(pages);
+    }
+  }
+
+  body {
+    font-family: "YekanPrint", sans-serif !important;
+  }
+}

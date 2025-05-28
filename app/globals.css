@@ -91,21 +91,6 @@
   }
 }
 
-#hello {
-  @apply bg-primary bg-primary-light bg-primary-dark bg-secondary bg-secondary-light bg-secondary-dark bg-background bg-surface bg-text bg-text-light bg-accent-1 bg-accent-2 bg-accent-3 bg-success bg-warning bg-error bg-info bg-card-border bg-input-border bg-input-focus;
-}
-
 body {
   @apply bg-background text-text font-yekan;
-}
-
-/* Print styles */
-@media print {
-  @page {
-    size: A4;
-    margin: 1cm;
-    @bottom-right {
-      content: "صفحه " counter(page) " از " counter(pages);
-    }
-  }
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./print.css";
 import Navigation from "@/features/layout/components/Navigation/Navigation";
 import { LayoutProps } from "@/types";
 
