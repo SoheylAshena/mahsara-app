@@ -5,6 +5,8 @@ import { getSalesData } from "@/lib/data/getSalesData";
 
 import SaleForm from "@/features/Sales/components/SaleForm";
 import SaleCard from "@/features/Sales/components/SaleCard";
+import SalesRefresher from "@/components/SalesRefresher";
+import SaleItemRefresher from "@/components/SaleItemRefresher";
 
 const SalesPage = async () => {
   const { sales } = await getSalesData();
@@ -47,6 +49,9 @@ const SalesPage = async () => {
 
       {/* Modal Component */}
       <SaleForm products={products} />
+
+      <SalesRefresher />
+      <SaleItemRefresher />
     </main>
   );
 };

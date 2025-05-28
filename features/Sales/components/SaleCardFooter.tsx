@@ -13,7 +13,7 @@ const SaleCardFooter: React.FC<SaleCardFooterProps> = ({
 }) => {
   return (
     <>
-      <div className="absolute bottom-0 w-full bg-blue-50 p-2">
+      <div className="absolute bottom-0 w-full bg-blue-50 p-2 pb-12">
         <div className="mb-2 flex items-center justify-between">
           <span className="font-medium">جمع کل:</span>
           <span className="font-bold">{totalAmount.toLocaleString("fa-IR")} تومان</span>
@@ -35,7 +35,9 @@ const SaleCardFooter: React.FC<SaleCardFooterProps> = ({
           </div>
         )}
       </div>
-      <div className="h-32"></div>
+
+      {/* spacing */}
+      <div className="h-36"></div>
     </>
   );
 };

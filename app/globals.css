@@ -98,3 +98,14 @@
 body {
   @apply bg-background text-text font-yekan;
 }
+
+/* Print styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+    @bottom-right {
+      content: "صفحه " counter(page) " از " counter(pages);
+    }
+  }
+}
